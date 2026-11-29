@@ -56,7 +56,7 @@ RBPB8 座孔 Ø22 H7：外環 h6，用固持膠（Loctite 641）黏固，不壓�
 | Conduit_Y_table_tray | 1 | 83 × 283.5 × 50 | 3 | 0 | — | SPHC t3 bent: Y conduit tray on the work table right side fa |
 | Conduit_Y_base_tray | 1 | 60 × 555 × 30 | 3 | 0 | — | SPHC t3 bent channel 60 x 30: Y conduit lower tray on the da |
 | Conduit_head_bracket | 1 | 96 × 43 × 126.04 | 5 | 0 | — | SPHC t3 bent: Z conduit end bracket on the spindle clamp fro |
-| Conduit_X_carrier | 1 | 124 × 165 × 278 | 4 | 0 | — | SPHC t3 laser-cut, welded conduit carrier on the X saddle, p |
+| Conduit_X_carrier | 1 | 124 × 165 × 278 | 8 | 0 | — | SPHC t3 laser-cut, welded conduit carrier on the X saddle, p |
 | Conduit_Y_yoke_R | 1 | 35 × 62.5 × 87 | 4 | 0 | — | SPHC t3 bent, RAL 7016: PA-17 yoke on the Y motor block rear |
 | Conduit_Y_yoke_L | 1 | 35 × 62.5 × 83.6 | 3 | 0 | — | SPHC t3 bent, RAL 7016: PA-17 yoke on the Y motor block rear |
 | Conduit_mirror_bracket | 1 | 48 × 22 × 37 | 2 | 0 | — | SPHC t3 bent: PA-17 end bracket on the table left face (M5), |

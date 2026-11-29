@@ -146,32 +146,42 @@ for k, so in enumerate(tef[:2]):                              # housing + bearin
     so = so.copy(); so.translate(V(-10, -25, 0)); so.translate(V(XF, 207, 360)); tef[k] = so
 add('X_support_float', tef[0].fuse(tef[1]), '04 X-axis', 'MISUMI C-TEF12 support unit (supported side, bearing 6000ZZ, d10), vendor STEP: on the X plate rear '
     'face at the free end of the X screw, 2 x M8', '', '')
-for k, zz in enumerate((334, 386), 1):
-    hole('X_base_plate', cyl('y', 4, 164, 182, XF, zz))
-    add('X_support_float_bolt_%d' % k, fuse(cyl('y', 6.5, 225, 233, XF, zz), cyl('y', 4, 170, 225, XF, zz)), G,
-        'M8x55 SHCS through the C-TEF12 housing into the X plate rear face (tap M8 depth 18, 12 engaged)', '', 'fasten')
 o = O('X_ballscrew'); sb = o.Shape.BoundBox
 o.Shape = fuse(o.Shape.common(box(XF + 10, sb.XMax + 1, sb.YMin - 1, sb.YMax + 1, sb.ZMin - 1, sb.ZMax + 1)), cyl('x', 5, XF - 7, XF + 10, 207, 360))
 LOG.append('X screw fixed-supported: C-TEF12 at x %.1f, screw x %.1f..%.1f (L %.0f), thread end %.1f' % (XF, O('X_ballscrew').Shape.BoundBox.XMin,
            O('X_ballscrew').Shape.BoundBox.XMax, O('X_ballscrew').Shape.BoundBox.XLength, XF + 10))
 # C-TEK12 fixed supports: 2 x M8 each (housing holes D9 at +-26 from the axis) were missing on X, Y and Z since v12
-def tek_bolts(sup, plate, motion, head_side, nm, dep=18):
-    s_ = O(sup).Shape; b_ = s_.BoundBox
-    cs = sorted({(round(f.Surface.Center.x, 1), round(f.Surface.Center.y, 1), round(f.Surface.Center.z, 1)) for f in s_.Faces
-                 if f.Surface.__class__.__name__ == 'Cylinder' and abs(f.Surface.Radius - 4.5) < 0.3})
-    for k, c in enumerate(cs, 1):
-        ax, lo, hi = head_side                                  # axis, housing face on the plate, housing far face
+def tek_bolts(sup, plate, motion, head_side, nm, thick=None, dep=None, L=35, label='C-TEK12'):
+    """2 x M8 through the support foot. Audit 2026-11-29: the D9 holes only pass the foot (24 thick); the head seats on the foot top, so
+    the screw is M8x35 (11 engaged); the tap goes through the plate when it is thin (thick = plate thickness), else depth dep."""
+    s_ = O(sup).Shape
+    out = []
+    for f in s_.Faces:
+        if f.Surface.__class__.__name__ != 'Cylinder' or abs(f.Surface.Radius - 4.5) > 0.3: continue
+        c = f.Surface.Center; out.append((round(c.x, 1), round(c.y, 1), round(c.z, 1), f))
+    seen, k = set(), 0
+    for cx, cy, cz, f in sorted(out, key=lambda t: t[:3]):
+        ax, lo, hi = head_side                                  # axis, housing face on the plate, side of the housing
         sg = 1 if hi > lo else -1
-        p_ = {'x': (c[1], c[2]), 'y': (c[0], c[2]), 'z': (c[0], c[1])}[ax]
-        a0, a1 = sorted((lo - sg * dep, lo)); hole(plate, cyl(ax, 4, a0, a1, *p_))
-        h0, h1 = sorted((hi, hi + sg * 8)); t0, t1 = sorted((lo - sg * 12, hi))
+        p_ = {'x': (cy, cz), 'y': (cx, cz), 'z': (cx, cy)}[ax]
+        key = tuple(round(v) for v in p_)
+        if key in seen: continue
+        seen.add(key); k += 1
+        ends = [getattr(v.Point, ax) for v in f.Vertexes]
+        seat = max(ends) if sg > 0 else min(ends)               # top of the foot (end of the D9 hole away from the plate)
+        foot = abs(seat - lo); eng = L - foot
+        if thick: a0, a1 = sorted((lo - sg * thick, lo)); tap = 'tap M8 through (t%g)' % thick
+        else: a0, a1 = sorted((lo - sg * dep, lo)); tap = 'tap M8 depth %g' % dep
+        hole(plate, cyl(ax, 4, a0, a1, *p_))
+        h0, h1 = sorted((seat, seat + sg * 8)); t0, t1 = sorted((lo - sg * eng, seat))
         add('%s_bolt_%d' % (nm, k), fuse(cyl(ax, 6.5, h0, h1, *p_), cyl(ax, 4, t0, t1, *p_)), G,
-            'M8x55 SHCS through the C-TEK12 housing into the %s (tap M8 depth %d, 12 engaged)' % (plate, dep), motion, 'fasten')
-    return len(cs)
-nt = [tek_bolts('X_support_fixed', 'X_base_plate', '', ('y', 182.0, 225.0), 'X_support_fixed'),
-      tek_bolts('Y_support_fixed', 'Work_table', 'y', ('z', 70.0, 27.0), 'Y_support_fixed'),
-      tek_bolts('Z_support_fixed', 'X_carriage_plate', 'x', ('y', 104.0, 61.0), 'Z_support_fixed', 14)]
-LOG.append('C-TEK12 mounting bolts added (X, Y, Z): %s' % nt)
+            'M8x%d SHCS through the %s foot (%.0f) into the %s (%s, %.0f engaged)' % (L, label, foot, plate, tap, eng), motion, 'fasten')
+    return k
+nt = [tek_bolts('X_support_fixed', 'X_base_plate', '', ('y', 182.0, 225.0), 'X_support_fixed', thick=20),
+      tek_bolts('X_support_float', 'X_base_plate', '', ('y', 182.0, 225.0), 'X_support_float', thick=20, label='C-TEF12'),
+      tek_bolts('Y_support_fixed', 'Work_table', 'y', ('z', 70.0, 27.0), 'Y_support_fixed', dep=14),
+      tek_bolts('Z_support_fixed', 'X_carriage_plate', 'x', ('y', 104.0, 61.0), 'Z_support_fixed', thick=17)]
+LOG.append('support unit bolts M8x35 (X fixed, X float, Y, Z): %s' % nt)
 RL, HX_ = round(540 + 2 * W), max(x for x in (210, 270, 330) if x <= 270 + W - 17.5)
 for r in (1, 2): spec('X_rail_%d' % r, 'SX2RNL28-%d rail (between the columns), holes on the 60 pitch x+-30..+-%d' % (RL, HX_))
 SL = round(O('X_ballscrew').Shape.BoundBox.XLength)
@@ -773,6 +783,22 @@ paq('Feeder_entry_fitting_1', 'PA-36', (FEX, 330, 270), (-1, 0, 0), '')
 paq('Feeder_entry_fitting_2', 'PA-17', (FEX, 410, 270), (-1, 0, 0), '')
 LOG.append('conduit hardware: Y bracket, head bracket, carriage bracket + clamp, X arm + clamp, roof tab + PAQ-2929, Y top bracket, feeder entry plate (KSS PAQ adaptors per catalog p.152)')
 
+# audit 2026-11-29: blind taps that left 2 mm of wall are tapped through (the drill point would break out anyway)
+def tap_through(part, prefixes, ax, a0, a1, note):
+    n_ = 0
+    for o_ in [o for o in doc.Objects if o.TypeId == 'Part::Feature' and o.Label.startswith(prefixes)]:
+        rr = sorted({round(f.Surface.Radius, 2) for f in o_.Shape.Faces if f.Surface.__class__.__name__ == 'Cylinder'})
+        if not rr: continue
+        b_ = o_.Shape.BoundBox; c_ = b_.Center
+        p_ = {'x': (c_.y, c_.z), 'y': (c_.x, c_.z), 'z': (c_.x, c_.y)}[ax]
+        t_ = cyl(ax, rr[0], a0, a1, *p_)
+        if t_.common(O(part).Shape).Volume < 1: continue        # this screw does not end in that part
+        cut(part, t_); n_ += 1
+        spec(o_.Label, (O(o_.Label).Spec if 'Spec' in O(o_.Label).PropertiesList else '') + '; ' + note)
+    return n_
+LOG.append('taps through: Z clamp + roll-block bolts in the saddle %d, X motor-block bolts in the X plate %d' % (
+    tap_through('X_saddle_plate', ('Z_clamp_bolt', 'Z_roll_block_bolt'), 'y', 122.0, 134.0, 'saddle tap through (t12)'),
+    tap_through('X_base_plate', ('X_motor_mount_bolt',), 'y', 162.0, 182.0, 'X plate tap through (t20)')))
 # audit 2026-11-29: Y_block_ref_pin_1 / 4 sat opposite the block end caps (2.1 mm off the block): moved 20 toward the block centre
 for n_, y0_, y1_ in (('Y_block_ref_pin_1', -130.0, -110.0), ('Y_block_ref_pin_4', 130.0, 110.0)):
     o_ = O(n_); s_ = o_.Shape.copy(); s_.translate(V(0, y1_ - y0_, 0)); o_.Shape = s_
