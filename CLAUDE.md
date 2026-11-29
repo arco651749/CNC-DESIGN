@@ -67,6 +67,7 @@ G. 2D drawings (owner)
 - Column electrical box: drawn by the electrical session (`column_box/column_box.step` on its branch `claude/sharp-mendel-3thfvq`; copy it
   into `column_box/` locally, it is git-excluded here). The mechanical side owns the box top plate (`Box_top_plate` in 01), the conduits
   and the checks 22 / 24. `20_panel_v14.py` / `21` (old back plate) are no longer part of the build.
+- The repo is private (owner 2026-11-29). The v14 FreeCAD files `output/v14/CNC_v14.FCStd`, `CNC_v14_base.FCStd` and `CNC_v14_assembly.FCStd` are committed so the owner can open them; recommit them after a rebuild. They contain vendor models: never publish them outside the repo (artifacts, pages).
 - Motion simulation in two stages (owner 2026-11-28):
   - **Design stage: FreeCAD.** `freecad/v14/27_assembly_v14.py` builds `output/v14/CNC_v14_assembly.FCStd` from the v14 model. It is a FreeCAD Assembly with slider joints Y / X / Z, travel limits and a Simulation. The owner and we both review motion and interference on this file.
   - Rebuild it after every model change. Run it with the GUI on a virtual display: `CNC_ROOT=$PWD xvfb-run -a /opt/freecad/bin/freecad freecad/v14/27_assembly_v14.py`. Without the GUI the Simulation objects do not load.

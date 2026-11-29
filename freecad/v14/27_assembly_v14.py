@@ -3,7 +3,7 @@ built from the v14 model (CNC_v14_base.FCStd = machine + base). Open it in FreeC
 simulation. The joints are the single definition of the motion; later checks can drive them (assembly.updateForFrame).
 Run (needs the GUI for the view providers; headless works with a virtual display):
     CNC_ROOT=$PWD xvfb-run -a /opt/freecad/bin/freecad freecad/v14/27_assembly_v14.py
-Out: output/v14/CNC_v14_assembly.FCStd (local only, like every FCStd; contains vendor models: internal use, do not publish)."""
+Out: output/v14/CNC_v14_assembly.FCStd (committed: the repo is private; contains vendor models: internal use, do not publish elsewhere)."""
 import os, re
 import FreeCAD as App, FreeCADGui as Gui, Part
 import JointObject, UtilsAssembly, CommandCreateSimulation as CS

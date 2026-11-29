@@ -2,8 +2,11 @@
 __pycache__/
 
 output/v3/*.FCStd
-# FreeCAD documents (binary, large) stay local
+# FreeCAD documents (binary, large) stay local, except the current v14 model (repo private since 2026-11-29, owner)
 *.FCStd
+!output/v14/CNC_v14.FCStd
+!output/v14/CNC_v14_base.FCStd
+!output/v14/CNC_v14_assembly.FCStd
 # FEA intermediates (regenerate with freecad/v4/fea/*.py)
 output/v4/fea/*.frd
 output/v4/fea/*.inp
