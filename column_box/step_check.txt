@@ -1,0 +1,2 @@
+enclosure + parts: 68 objects
+interferences: 0

@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="830" viewBox="0 0 720 830" font-family="Noto Sans CJK TC, sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="70" y="30" font-size="20" font-weight="bold">電控箱 = 背板（580 × 540 mm 安裝板，箱體 620 × 580 × 250）</text>
+<text x="70" y="50" font-size="12" fill="#555">視角：開門看箱內（箱體在底座右側，門朝 +x）。* 為估算尺寸，下單前以廠商圖面確認。灰條 = 35 mm DIN 軌，綠條 = 配線槽</text>
+<rect x="70" y="70" width="580" height="540" fill="#f2f2f2" stroke="#222" stroke-width="2"/>
+<rect x="80" y="80" width="560" height="18" fill="#cfe8cf" stroke="#6a6"/>
+<text x="84" y="93" font-size="10" fill="#363">duct</text>
+<rect x="80" y="148" width="560" height="9" fill="#999"/>
+<text x="62" y="200" font-size="10" fill="#555" transform="rotate(-90 62 200)">DIN 1  breakers, contactor, DC-DC, relays</text>
+<rect x="80" y="200" width="560" height="18" fill="#cfe8cf" stroke="#6a6"/>
+<text x="84" y="213" font-size="10" fill="#363">duct</text>
+<rect x="80" y="283" width="560" height="9" fill="#999"/>
+<text x="62" y="350" font-size="10" fill="#555" transform="rotate(-90 62 350)">DIN 2  24 V supply, filter, terminals</text>
+<rect x="80" y="350" width="560" height="18" fill="#cfe8cf" stroke="#6a6"/>
+<text x="84" y="363" font-size="10" fill="#363">duct</text>
+<text x="62" y="564" font-size="10" fill="#555" transform="rotate(-90 62 564)">plate  drives, VFD, controller</text>
+<rect x="80" y="567" width="560" height="18" fill="#cfe8cf" stroke="#6a6"/>
+<rect x="80.0" y="105.0" width="50" height="91" fill="#e3b341" fill-opacity="0.85" stroke="#222"/>
+<text x="105.0" y="150.5" font-size="9" text-anchor="middle" font-weight="bold">QF1*</text>
+<text x="105.0" y="161.5" font-size="8" text-anchor="middle" fill="#222">50x91</text>
+<rect x="136.0" y="105.0" width="50" height="91" fill="#e3b341" fill-opacity="0.85" stroke="#222"/>
+<text x="161.0" y="150.5" font-size="9" text-anchor="middle" font-weight="bold">QF2*</text>
+<text x="161.0" y="161.5" font-size="8" text-anchor="middle" fill="#222">50x91</text>
+<rect x="192.0" y="105.0" width="50" height="91" fill="#e3b341" fill-opacity="0.85" stroke="#222"/>
+<text x="217.0" y="150.5" font-size="9" text-anchor="middle" font-weight="bold">QF3*</text>
+<text x="217.0" y="161.5" font-size="8" text-anchor="middle" fill="#222">50x91</text>
+<rect x="248.0" y="105.0" width="50" height="91" fill="#e3b341" fill-opacity="0.85" stroke="#222"/>
+<text x="273.0" y="150.5" font-size="9" text-anchor="middle" font-weight="bold">QF4*</text>
+<text x="273.0" y="161.5" font-size="8" text-anchor="middle" fill="#222">50x91</text>
+<rect x="304.0" y="105.0" width="55" height="95" fill="#58a6ff" fill-opacity="0.85" stroke="#222"/>
+<text x="331.5" y="152.5" font-size="9" text-anchor="middle" font-weight="bold">KM1*</text>
+<text x="331.5" y="163.5" font-size="8" text-anchor="middle" fill="#222">55x95</text>
+<rect x="365.0" y="105.0" width="25" height="55" fill="#8b949e" fill-opacity="0.85" stroke="#222"/>
+<text x="377.5" y="132.5" font-size="9" text-anchor="middle" font-weight="bold">DC1*</text>
+<text x="377.5" y="143.5" font-size="8" text-anchor="middle" fill="#222">25x55</text>
+<rect x="396.0" y="105.0" width="28" height="62" fill="#d2a8ff" fill-opacity="0.85" stroke="#222"/>
+<text x="410.0" y="136.0" font-size="9" text-anchor="middle" font-weight="bold">KA3*</text>
+<text x="410.0" y="147.0" font-size="8" text-anchor="middle" fill="#222">28x62</text>
+<rect x="430.0" y="105.0" width="28" height="62" fill="#d2a8ff" fill-opacity="0.85" stroke="#222"/>
+<text x="444.0" y="136.0" font-size="9" text-anchor="middle" font-weight="bold">KA4*</text>
+<text x="444.0" y="147.0" font-size="8" text-anchor="middle" fill="#222">28x62</text>
+<rect x="80.0" y="225.0" width="86" height="125" fill="#3fb950" fill-opacity="0.85" stroke="#222"/>
+<text x="123.0" y="287.5" font-size="11" text-anchor="middle" font-weight="bold">PSU1*</text>
+<text x="123.0" y="298.5" font-size="8" text-anchor="middle" fill="#222">86x125</text>
+<rect x="172.0" y="225.0" width="30" height="125" fill="#2ea043" fill-opacity="0.85" stroke="#222"/>
+<text x="187.0" y="287.5" font-size="9" text-anchor="middle" font-weight="bold">PSU2</text>
+<text x="187.0" y="298.5" font-size="8" text-anchor="middle" fill="#222">30x125</text>
+<rect x="208.0" y="225.0" width="120" height="65" fill="#79c0ff" fill-opacity="0.85" stroke="#222"/>
+<text x="268.0" y="257.5" font-size="11" text-anchor="middle" font-weight="bold">FL2*</text>
+<text x="268.0" y="268.5" font-size="8" text-anchor="middle" fill="#222">120x65</text>
+<rect x="334.0" y="225.0" width="170" height="45" fill="#ffa657" fill-opacity="0.85" stroke="#222"/>
+<text x="419.0" y="247.5" font-size="11" text-anchor="middle" font-weight="bold">XT*</text>
+<text x="419.0" y="258.5" font-size="8" text-anchor="middle" fill="#222">170x45</text>
+<rect x="80.0" y="390.0" width="40" height="168" fill="#f85149" fill-opacity="0.85" stroke="#222"/>
+<text x="100.0" y="474.0" font-size="9" text-anchor="middle" font-weight="bold">SVX</text>
+<text x="100.0" y="485.0" font-size="8" text-anchor="middle" fill="#222">40x168</text>
+<rect x="130.0" y="390.0" width="40" height="168" fill="#f85149" fill-opacity="0.85" stroke="#222"/>
+<text x="150.0" y="474.0" font-size="9" text-anchor="middle" font-weight="bold">SVY</text>
+<text x="150.0" y="485.0" font-size="8" text-anchor="middle" fill="#222">40x168</text>
+<rect x="180.0" y="390.0" width="40" height="168" fill="#f85149" fill-opacity="0.85" stroke="#222"/>
+<text x="200.0" y="474.0" font-size="9" text-anchor="middle" font-weight="bold">SVZ</text>
+<text x="200.0" y="485.0" font-size="8" text-anchor="middle" fill="#222">40x168</text>
+<rect x="230.0" y="390.0" width="72" height="174" fill="#ff7b72" fill-opacity="0.85" stroke="#222"/>
+<text x="266.0" y="477.0" font-size="11" text-anchor="middle" font-weight="bold">VFD*</text>
+<text x="266.0" y="488.0" font-size="8" text-anchor="middle" fill="#222">72x174</text>
+<rect x="308.0" y="390.0" width="96" height="97" fill="#56d364" fill-opacity="0.85" stroke="#222"/>
+<text x="356.0" y="438.5" font-size="11" text-anchor="middle" font-weight="bold">BD</text>
+<text x="356.0" y="449.5" font-size="8" text-anchor="middle" fill="#222">96x97</text>
+<rect x="410.0" y="390.0" width="71" height="90" fill="#a371f7" fill-opacity="0.85" stroke="#222"/>
+<text x="445.5" y="435.0" font-size="11" text-anchor="middle" font-weight="bold">PC</text>
+<text x="445.5" y="446.0" font-size="8" text-anchor="middle" fill="#222">71x90</text>
+<rect x="487.0" y="390.0" width="150" height="45" fill="#ffa657" fill-opacity="0.85" stroke="#222"/>
+<text x="562.0" y="412.5" font-size="11" text-anchor="middle" font-weight="bold">X1*</text>
+<text x="562.0" y="423.5" font-size="8" text-anchor="middle" fill="#222">150x45</text>
+<text x="360" y="628" font-size="12" text-anchor="middle">580</text><line x1="70" y1="618" x2="650" y2="618" stroke="#222"/>
+<text x="70" y="650" font-size="11" fill="#333" font-family="monospace">R1 DIN 1  breakers, contactor, DC-DC, relays     width used  378 / 560   height  95</text>
+<text x="70" y="664" font-size="11" fill="#333" font-family="monospace">R2 DIN 2  24 V supply, filter, terminals         width used  424 / 560   height 125</text>
+<text x="70" y="678" font-size="11" fill="#333" font-family="monospace">R3 plate  drives, VFD, controller                width used  557 / 560   height 174</text>
+<text x="70" y="692" font-size="11" fill="#333" font-family="monospace">total plate height used 529 / 540</text>
+<text x="70" y="706" font-size="11" fill="#333" font-family="monospace">SVX clearance above 40 mm, below 52 mm to plate edge (manual: 40 mm)</text>
+<text x="70" y="720" font-size="11" fill="#333" font-family="monospace">SVY clearance above 40 mm, below 52 mm to plate edge (manual: 40 mm)</text>
+<text x="70" y="734" font-size="11" fill="#333" font-family="monospace">SVZ clearance above 40 mm, below 52 mm to plate edge (manual: 40 mm)</text>
+<text x="70" y="748" font-size="11" fill="#333" font-family="monospace"></text>
+<text x="70" y="762" font-size="11" fill="#333" font-family="monospace">* = 估算尺寸（approx）。M = 三菱手冊值（MR-J4-40A 50×168×135）</text>
+</svg>

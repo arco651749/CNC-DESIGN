@@ -56,3 +56,10 @@ output/v14/panel/*.step
 
 # MuJoCo sandbox meshes contain vendor / TraceParts models (internal use only): regenerate with freecad/v14/26_export_mujoco_v14.py
 output/v14/mujoco/meshes/
+
+
+# large generated export (regenerate with kicad-cli)
+electrical/CNC_wiring.svg
+electrical/*-backups/
+column_box/mesh.json
+base_cabinet/mesh.json

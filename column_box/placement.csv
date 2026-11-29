@@ -1,0 +1,15 @@
+﻿位號,零件,x min,x max,y min,y max,z min,z max,尺寸 dx×dy×dz,安裝面,方向,尺寸來源
+X1,power / PE terminals (feeders from the base cabinet),-205,-55,266,312,325,370,150x45x45,vertical plate (rear face),"DIN rail on the wall, horizontal",A
+AIRV,SVL = SMC SY3120-5LZE-M5 air valve (tubes leave by the two bellows),-40,-20,266,332,317,377,20x65x60,vertical plate (rear face),"DIN rail on the wall, upright",A catalog (confirm)
+PSU1,Mean Well SDR-120-24 (24 V 5 A),-5,58,266,380,285,410,63x114x125,vertical plate (rear face),"DIN rail, upright",A catalog 63x125x114 (confirm)
+PSU2,"Mean Well XDR-75E-12 (12 V 6.3 A, for the PC)",78,108,266,382,285,410,30x116x125,vertical plate (rear face),"DIN rail, upright",S owner datasheet 30x125.2x116
+VFD,Delta MS300 (frame A),128,200,259,395,284,458,72x136x174,vertical plate (rear face),upright (check manual),A catalog 72x174x136
+SVX,Mitsubishi MR-J4-40A,225,265,259,435,284,452,40x176x168,vertical plate (rear face),"upright, connectors face the rear (+y)",M vendor STEP 40x168x175.9
+SVY,Mitsubishi MR-J4-40A,275,315,259,435,284,452,40x176x168,vertical plate (rear face),"upright, connectors face the rear (+y)",M vendor STEP 40x168x175.9
+SVZ,Mitsubishi MR-J4-40A,325,365,259,435,284,452,40x176x168,vertical plate (rear face),"upright, connectors face the rear (+y)",M vendor STEP 40x168x175.9
+DC1,DC-DC 24 V -> 5 V,-250,-225,266,292,418,472,25x25x55,vertical plate (rear face),"DIN rail, upright",A
+KA2,Omron MY2N-GS + PYFZ-08 (pump),-213,-185,266,328,414,476,28x62x62,vertical plate (rear face),"DIN rail, upright",A
+KA3,Omron MY2N-GS + PYFZ-08 (Z brake),-173,-145,266,328,414,476,28x62x62,vertical plate (rear face),"DIN rail, upright",A
+XT,DIN terminal strip (+24 V / 0 V / +5 V distribution),-133,-33,266,312,422,468,100x45x45,vertical plate (rear face),"DIN rail, horizontal",A
+BD,RP23CNC V2.02 on 4 M3 standoffs,-355,-259,259,294,378,475,96x35x97,vertical plate (rear face),"standoffs on the plate, components face the rear",M vendor STEP 96x97
+PC,LattePanda IOTA (12 V 60 W) with FIT1027 cooler,-355,-284,259,299,270,360,71x40x90,vertical plate (rear face),"standoffs on the plate, ports face the rear",M vendor STEP board 71x90x19 + cooler
