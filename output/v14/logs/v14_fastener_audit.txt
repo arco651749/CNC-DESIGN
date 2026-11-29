@@ -1,6 +1,6 @@
-v14 fastener audit (CNC body): parts 479, fasteners 332, other parts 147
+v14 fastener audit (CNC body): parts 484, fasteners 337, other parts 147
 
-HOLES found: 807
+HOLES found: 816
 
 EMPTY HOLES IN OWN-MADE PARTS (each needs a reason: clearance for a part elsewhere, cable / air / adjust / tool access, or a missing fastener): 7
   Conduit_Y_yoke_L           D22.2           axis (1,0,0)            at (-55.0, 326.0, 99.0) length 12.0
@@ -11,14 +11,13 @@ EMPTY HOLES IN OWN-MADE PARTS (each needs a reason: clearance for a part elsewhe
   Table_cable_end_box        D22.7           axis (1,0,0)            at (180.8, 326.0, 99.0) length 1.6
   Table_cable_end_box        D22.7           axis (1,0,0)            at (180.8, 292.0, 99.0) length 1.6
 
-HOLES FILLED BY A PART, NOT A FASTENER (shafts, spigots, pins of bought parts): 74
+HOLES FILLED BY A PART, NOT A FASTENER (shafts, spigots, pins of bought parts): 73
   Camera_air_fitting         D4/4.8/7.7/7.9  axis (1,0,0)            at (-70.0, -20.0, 213.0) length 13.3  <- Camera_air_tube
   Camera_air_ring            D4/5            axis (1,0,0)            at (-58.5, -20.0, 213.0) length 7.0  <- Camera_lens, Camera_air_fitting
   Camera_lens                D8/14.2/15.7    axis (1,0,0)            at (-51.5, -20.0, 326.5) length 15.8  <- Camera_light_guide
   Camera_lens                D2.5            axis (0,1,0)            at (-49.5, -25.8, 326.5) length 4.0  <- Camera_light_guide
   Mirror_cover_actuator      D5              axis (1,0,0)            at (-226.8, 197.5, 122.5) length 5.5  <- Mirror_cover_fitting_2
   Mirror_cover_actuator      D5              axis (1,0,0)            at (-226.8, 157.0, 122.5) length 5.5  <- Mirror_cover_fitting_1
-  Mirror_cover_actuator      D3/6.1/13/13.7  axis (-0,1,-0)          at (-217.0, 208.8, 122.5) length 5.7  <- Mirror_cover
   Mirror_cover_fitting_1     D4/4.8/7.7/7.9  axis (1,0,0)            at (-237.5, 157.0, 122.5) length 13.3  <- Mirror_cover_tube_1
   Mirror_cover_fitting_2     D4/4.8/7.7/7.9  axis (1,0,0)            at (-237.5, 197.5, 122.5) length 13.3  <- Mirror_cover_tube_2
   Probe_air_fitting_1        D4/4.8/7.7/7.9  axis (-0,-0,1)          at (21.0, -73.0, 411.0) length 13.3  <- Probe_air_tube_1
@@ -206,7 +205,7 @@ EMPTY HOLES IN BOUGHT PARTS (vendor features, usually unused mounting holes; lis
 
 FASTENERS RUNNING INTO SOLID MATERIAL (missing / undersized hole): 0
 
-FASTENERS CLAMPING FEWER THAN TWO PARTS (floating, or the mating hole / part missing): 30
+FASTENERS CLAMPING FEWER THAN TWO PARTS (floating, or the mating hole / part missing): 28
   Box_hang_screw_1               touches Box_top_plate
   Box_hang_screw_10              touches Box_top_plate
   Box_hang_screw_11              touches Box_top_plate
@@ -235,31 +234,11 @@ FASTENERS CLAMPING FEWER THAN TWO PARTS (floating, or the mating hole / part mis
   Spindle_pinch_screw_2          touches Spindle_clamp
   X_roll_bracket_bolt_1          touches X_roll_bracket
   X_roll_bracket_bolt_2          touches X_roll_bracket
-  Y_block_ref_pin_1              touches Datum_base_plate
-  Y_block_ref_pin_4              touches Datum_base_plate
 
-LOCATING PINS AND WHAT THEY LOCATE: 47
-  Probe_pinch_bolt         Probe_body / Probe_stem
-  Spindle_bolt_1           Z_slide_plate / Spindle_mount_plate / Spindle_shim_1
-  Spindle_bolt_2           Z_slide_plate / Spindle_mount_plate / Spindle_shim_2
-  Spindle_bolt_3           Z_slide_plate / Spindle_mount_plate / Spindle_shim_3
-  Spindle_bolt_4           Z_slide_plate / Spindle_mount_plate / Spindle_shim_4
-  Spindle_clamp_bolt_1     Spindle_clamp / Spindle_mount_plate
-  Spindle_clamp_bolt_2     Spindle_clamp / Spindle_mount_plate
-  Spindle_clamp_bolt_3     Spindle_clamp / Spindle_mount_plate
-  Spindle_clamp_bolt_4     Spindle_clamp / Spindle_mount_plate
+LOCATING PINS AND WHAT THEY LOCATE: 29
   Spindle_clamp_dowel_1    Spindle_clamp / Spindle_mount_plate
   Spindle_clamp_dowel_2    Spindle_clamp / Spindle_mount_plate
-  Spindle_face_screw_BL    Z_slide_plate / Spindle_mount_plate
-  Spindle_face_screw_BR    Z_slide_plate / Spindle_mount_plate
-  Spindle_face_screw_TC    Z_slide_plate / Spindle_mount_plate
-  Spindle_pinch_screw_1    Spindle_clamp
-  Spindle_pinch_screw_2    Spindle_clamp
   Spindle_pivot_stud       Z_slide_plate / Spindle_clamp / Spindle_mount_plate / Spindle_pivot_bearing
-  Spindle_roll_block_bolt_L Z_slide_plate / Spindle_roll_block_L
-  Spindle_roll_block_bolt_R Z_slide_plate / Spindle_roll_block_R
-  Spindle_roll_screw_L     Spindle_mount_plate / Spindle_roll_block_L
-  Spindle_roll_screw_R     Spindle_mount_plate / Spindle_roll_block_R
   X_ecc_pin_1              X_rail_2 / X_base_plate
   X_ecc_pin_2              X_rail_2 / X_base_plate
   X_ecc_pin_3              X_rail_2 / X_base_plate
@@ -267,10 +246,10 @@ LOCATING PINS AND WHAT THEY LOCATE: 47
   X_ref_pin_2              X_rail_1 / X_base_plate
   X_ref_pin_3              X_rail_1 / X_base_plate
   X_roll_pin               Gantry_column_L / X_base_plate
-  Y_block_ref_pin_1        Datum_base_plate
+  Y_block_ref_pin_1        Datum_base_plate / Y_block_L1
   Y_block_ref_pin_2        Datum_base_plate / Y_block_L1
   Y_block_ref_pin_3        Datum_base_plate / Y_block_L2
-  Y_block_ref_pin_4        Datum_base_plate
+  Y_block_ref_pin_4        Datum_base_plate / Y_block_L2
   Y_ecc_pin_1              Y_rail_R / Work_table
   Y_ecc_pin_2              Y_rail_R / Work_table
   Y_ecc_pin_3              Y_rail_R / Work_table
@@ -303,6 +282,8 @@ JOINTS (part pairs held by fasteners: count):
   Column_foot_R              + Datum_base_plate           4
   Column_foot_R              + Gantry_column_R            4
   Column_foot_R              + Yaw_push_block             2
+  Conduit_X_carrier          + Conduit_X_moving_clamp     2
+  Conduit_X_carrier          + Conduit_X_riser_clamp      2
   Conduit_X_carrier          + X_saddle_plate             4
   Conduit_Y_base_tray        + Datum_base_plate           3
   Conduit_Y_table_tray       + Work_table                 3
@@ -310,8 +291,8 @@ JOINTS (part pairs held by fasteners: count):
   Conduit_Y_yoke_R           + Y_motor_block              2
   Conduit_head_bracket       + Spindle_clamp              4
   Conduit_mirror_bracket     + Work_table                 1
-  Datum_base_plate           + Y_block_L1                 5
-  Datum_base_plate           + Y_block_L2                 5
+  Datum_base_plate           + Y_block_L1                 6
+  Datum_base_plate           + Y_block_L2                 6
   Datum_base_plate           + Y_block_R1                 4
   Datum_base_plate           + Y_block_R2                 4
   Datum_base_plate           + Y_nut_bracket              4
@@ -319,6 +300,7 @@ JOINTS (part pairs held by fasteners: count):
   Gantry_column_L            + X_base_plate               5
   Gantry_column_R            + X_base_plate               4
   Mirror_bracket             + Mirror_cover_actuator      2
+  Mirror_cover               + Mirror_cover_actuator      1
   Probe_body                 + Probe_stem                 1
   Probe_holder               + Probe_slide_table          4
   Probe_holder               + Probe_stem                 2
