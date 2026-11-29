@@ -1,0 +1,4 @@
+merge electrics into CNC_v14_base.FCStd
+column_box: 68 solids added to Electrics_column_box, 0 reference copies of machine parts skipped
+base_cabinet: 24 solids added to Electrics_base_cabinet, 0 reference copies of machine parts skipped
+saved D:/Claude/CNC DESIGN\output\v14\CNC_v14_electrics.FCStd
