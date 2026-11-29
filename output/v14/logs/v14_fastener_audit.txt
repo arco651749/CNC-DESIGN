@@ -1,76 +1,102 @@
-v14 fastener audit (CNC body): parts 479, fasteners 335, other parts 144
+v14 fastener audit (CNC body): parts 479, fasteners 332, other parts 147
 
-HOLES found: 773
+HOLES found: 807
 
-EMPTY HOLES IN OWN-MADE PARTS (each needs a reason: clearance for a part elsewhere, cable / air / adjust / tool access, or a missing fastener): 37
+EMPTY HOLES IN OWN-MADE PARTS (each needs a reason: clearance for a part elsewhere, cable / air / adjust / tool access, or a missing fastener): 7
   Conduit_Y_yoke_L           D22.2           axis (1,0,0)            at (-55.0, 326.0, 99.0) length 12.0
   Conduit_Y_yoke_R           D22.7           axis (1,0,0)            at (71.5, 292.0, 99.0) length 3.0
   Conduit_Y_yoke_R           D22.2           axis (1,0,0)            at (55.0, 326.0, 99.0) length 12.0
   Conduit_mirror_bracket     D22.7           axis (0,1,0)            at (-250.0, 201.5, 99.0) length 3.0
   Feeder_entry_plate         D22.7           axis (1,-0,-0)          at (-394.0, 410.0, 270.0) length 3.0
-  Gantry_column_L            D6.8/8          axis (0,0,1)            at (-372.5, 22.0, 254.0) length 472.0
-  Gantry_column_L            D6.8/8          axis (0,0,1)            at (-332.5, 22.0, 254.0) length 472.0
-  Gantry_column_L            D6.8/8          axis (0,0,1)            at (-372.5, 142.0, 254.0) length 472.0
-  Gantry_column_L            D6.8/8          axis (0,0,1)            at (-332.5, 142.0, 254.0) length 472.0
-  Gantry_column_R            D6.8/8          axis (0,0,1)            at (332.5, 22.0, 254.0) length 472.0
-  Gantry_column_R            D6.8/8          axis (0,0,1)            at (372.5, 22.0, 254.0) length 472.0
-  Gantry_column_R            D6.8/8          axis (0,0,1)            at (332.5, 142.0, 254.0) length 472.0
-  Gantry_column_R            D6.8/8          axis (0,0,1)            at (372.5, 142.0, 254.0) length 472.0
   Table_cable_end_box        D22.7           axis (1,0,0)            at (180.8, 326.0, 99.0) length 1.6
   Table_cable_end_box        D22.7           axis (1,0,0)            at (180.8, 292.0, 99.0) length 1.6
-  X_base_plate               D4              axis (0,1,0)            at (332.5, 172.5, 260.0) length 19.0
-  X_base_plate               D4              axis (0,1,0)            at (332.5, 172.5, 280.0) length 19.0
-  X_base_plate               D4              axis (0,1,0)            at (332.5, 172.5, 440.0) length 19.0
-  X_base_plate               D4              axis (0,1,0)            at (332.5, 172.5, 460.0) length 19.0
-  X_base_plate               D4              axis (0,1,0)            at (372.5, 172.5, 260.0) length 19.0
-  X_base_plate               D4              axis (0,1,0)            at (372.5, 172.5, 280.0) length 19.0
-  X_base_plate               D4              axis (0,1,0)            at (372.5, 172.5, 440.0) length 19.0
-  X_base_plate               D4              axis (0,1,0)            at (372.5, 172.5, 460.0) length 19.0
-  X_base_plate               D4              axis (0,1,0)            at (-332.5, 172.5, 260.0) length 19.0
-  X_base_plate               D4              axis (0,1,0)            at (-332.5, 172.5, 280.0) length 19.0
-  X_base_plate               D4              axis (0,1,0)            at (-332.5, 172.5, 440.0) length 19.0
-  X_base_plate               D4              axis (0,1,0)            at (-332.5, 172.5, 460.0) length 19.0
-  X_base_plate               D4              axis (0,1,0)            at (-372.5, 172.5, 260.0) length 19.0
-  X_base_plate               D4              axis (0,1,0)            at (-372.5, 172.5, 280.0) length 19.0
-  X_base_plate               D4              axis (0,1,0)            at (-372.5, 172.5, 440.0) length 19.0
-  X_base_plate               D4              axis (0,1,0)            at (-372.5, 172.5, 460.0) length 19.0
-  X_carriage_plate           D3              axis (0,1,0)            at (-88.0, 112.5, 679.0) length 17.0
-  X_carriage_plate           D3              axis (0,1,0)            at (-88.0, 112.5, 628.0) length 17.0
-  X_carriage_plate           D3              axis (0,1,0)            at (-88.0, 112.5, 248.0) length 17.0
-  X_carriage_plate           D3              axis (0,1,0)            at (88.0, 112.5, 679.0) length 17.0
-  X_carriage_plate           D3              axis (0,1,0)            at (88.0, 112.5, 628.0) length 17.0
-  X_carriage_plate           D3              axis (0,1,0)            at (88.0, 112.5, 248.0) length 17.0
 
-HOLES FILLED BY A PART, NOT A FASTENER (shafts, spigots, pins of bought parts): 21
+HOLES FILLED BY A PART, NOT A FASTENER (shafts, spigots, pins of bought parts): 74
+  Camera_air_fitting         D4/4.8/7.7/7.9  axis (1,0,0)            at (-70.0, -20.0, 213.0) length 13.3  <- Camera_air_tube
   Camera_air_ring            D4/5            axis (1,0,0)            at (-58.5, -20.0, 213.0) length 7.0  <- Camera_lens, Camera_air_fitting
   Camera_lens                D8/14.2/15.7    axis (1,0,0)            at (-51.5, -20.0, 326.5) length 15.8  <- Camera_light_guide
   Camera_lens                D2.5            axis (0,1,0)            at (-49.5, -25.8, 326.5) length 4.0  <- Camera_light_guide
   Mirror_cover_actuator      D5              axis (1,0,0)            at (-226.8, 197.5, 122.5) length 5.5  <- Mirror_cover_fitting_2
   Mirror_cover_actuator      D5              axis (1,0,0)            at (-226.8, 157.0, 122.5) length 5.5  <- Mirror_cover_fitting_1
-  Probe_slide_body           D4.2/5          axis (0,0,1)            at (21.0, -73.0, 400.0) length 6.0  <- Probe_air_fitting_1
-  Probe_slide_body           D4.2/5          axis (0,0,1)            at (1.0, -73.0, 400.0) length 6.0  <- Probe_air_fitting_2
-  Probe_slide_body           D5/10/14        axis (-0,0,1)           at (11.0, -73.0, 355.5) length 95.0  <- Probe_slide_table
+  Mirror_cover_actuator      D3/6.1/13/13.7  axis (-0,1,-0)          at (-217.0, 208.8, 122.5) length 5.7  <- Mirror_cover
+  Mirror_cover_fitting_1     D4/4.8/7.7/7.9  axis (1,0,0)            at (-237.5, 157.0, 122.5) length 13.3  <- Mirror_cover_tube_1
+  Mirror_cover_fitting_2     D4/4.8/7.7/7.9  axis (1,0,0)            at (-237.5, 197.5, 122.5) length 13.3  <- Mirror_cover_tube_2
+  Probe_air_fitting_1        D4/4.8/7.7/7.9  axis (-0,-0,1)          at (21.0, -73.0, 411.0) length 13.3  <- Probe_air_tube_1
+  Probe_air_fitting_2        D4/4.8/7.7/7.9  axis (-0,-0,1)          at (1.0, -73.0, 411.0) length 13.3  <- Probe_air_tube_2
+  Probe_slide_body           D4.2/5          axis (-0,0,1)           at (21.0, -73.0, 400.0) length 6.0  <- Probe_air_fitting_1
+  Probe_slide_body           D4.2/5          axis (-0,0,1)           at (1.0, -73.0, 400.0) length 6.0  <- Probe_air_fitting_2
+  Probe_slide_body           D5/10/14        axis (-0,-0,1)          at (11.0, -73.0, 349.2) length 82.5  <- Probe_slide_table
+  Probe_slide_body           D4.2/7.5        axis (0,1,-0)           at (22.5, -73.0, 313.0) length 20.0  <- Spindle_clamp
   Probe_stem                 D6              axis (0,0,1)            at (-11.0, -73.0, 254.0) length 20.0  <- Probe_body
   Spindle_pivot_bearing      D1              axis (0,0,1)            at (0.0, 40.0, 331.5) length 3.1  <- Z_slide_plate
+  X_ball_nut                 D16/21.5/22     axis (1,-0,0)           at (-0.0, 207.0, 360.0) length 42.0  <- X_ballscrew
+  X_ball_nut                 D4.92           axis (-0,0.38,-0.92)    at (16.0, 201.0, 374.5) length 16.3  <- X_ballscrew
+  X_base_plate               D4              axis (0,1,0)            at (332.5, 172.5, 260.0) length 19.0  <- X_epoxy_pad_R1
+  X_base_plate               D4              axis (0,1,0)            at (332.5, 172.5, 280.0) length 19.0  <- X_epoxy_pad_R1
+  X_base_plate               D4              axis (0,1,0)            at (332.5, 172.5, 440.0) length 19.0  <- X_epoxy_pad_R3
+  X_base_plate               D4              axis (0,1,0)            at (332.5, 172.5, 460.0) length 19.0  <- X_epoxy_pad_R3
+  X_base_plate               D4              axis (0,1,0)            at (372.5, 172.5, 260.0) length 19.0  <- X_epoxy_pad_R2
+  X_base_plate               D4              axis (0,1,0)            at (372.5, 172.5, 280.0) length 19.0  <- X_epoxy_pad_R2
+  X_base_plate               D4              axis (0,1,0)            at (372.5, 172.5, 440.0) length 19.0  <- X_epoxy_pad_R4
+  X_base_plate               D4              axis (0,1,0)            at (372.5, 172.5, 460.0) length 19.0  <- X_epoxy_pad_R4
+  X_base_plate               D4              axis (0,1,0)            at (-332.5, 172.5, 260.0) length 19.0  <- X_epoxy_pad_L1
+  X_base_plate               D4              axis (0,1,0)            at (-332.5, 172.5, 280.0) length 19.0  <- X_epoxy_pad_L1
+  X_base_plate               D4              axis (0,1,0)            at (-332.5, 172.5, 440.0) length 19.0  <- X_epoxy_pad_L3
+  X_base_plate               D4              axis (0,1,0)            at (-332.5, 172.5, 460.0) length 19.0  <- X_epoxy_pad_L3
+  X_base_plate               D4              axis (0,1,0)            at (-372.5, 172.5, 260.0) length 19.0  <- X_epoxy_pad_L2
+  X_base_plate               D4              axis (0,1,0)            at (-372.5, 172.5, 280.0) length 19.0  <- X_epoxy_pad_L2
+  X_base_plate               D4              axis (0,1,0)            at (-372.5, 172.5, 440.0) length 19.0  <- X_epoxy_pad_L4
+  X_base_plate               D4              axis (0,1,0)            at (-372.5, 172.5, 460.0) length 19.0  <- X_epoxy_pad_L4
   X_block_11                 D4              axis (-0,1,-0)          at (-67.5, 136.5, 250.0) length 5.0  <- X_saddle_plate
   X_block_12                 D4              axis (-0,1,-0)          at (67.5, 136.5, 250.0) length 5.0  <- X_saddle_plate
   X_block_21                 D4              axis (-0,1,-0)          at (-67.5, 136.5, 470.0) length 5.0  <- X_saddle_plate
   X_block_22                 D4              axis (-0,1,-0)          at (67.5, 136.5, 470.0) length 5.0  <- X_saddle_plate
   X_branch_box               D25             axis (1,0,0)            at (84.8, 70.0, 748.0) length 1.6  <- X_branch_box_gland
+  X_carriage_plate           D3              axis (0,1,0)            at (-88.0, 112.5, 679.0) length 17.0  <- X_saddle_plate, Z_epoxy_pad_3
+  X_carriage_plate           D3              axis (0,1,0)            at (-88.0, 112.5, 628.0) length 17.0  <- X_saddle_plate, Z_epoxy_pad_2
+  X_carriage_plate           D3              axis (0,1,0)            at (-88.0, 112.5, 248.0) length 17.0  <- X_saddle_plate, Z_epoxy_pad_1
+  X_carriage_plate           D3              axis (0,1,0)            at (88.0, 112.5, 679.0) length 17.0  <- X_saddle_plate, Z_epoxy_pad_6
+  X_carriage_plate           D3              axis (0,1,0)            at (88.0, 112.5, 628.0) length 17.0  <- X_saddle_plate, Z_epoxy_pad_5
+  X_carriage_plate           D3              axis (0,1,0)            at (88.0, 112.5, 248.0) length 17.0  <- X_saddle_plate, Z_epoxy_pad_4
+  X_coupling                 D12/21.6        axis (1,-0,-0)          at (284.5, 207.0, 360.0) length 27.0  <- X_ballscrew
+  X_coupling                 D14/21.6        axis (1,0,0)            at (323.5, 207.0, 360.0) length 27.0  <- X_motor
   X_roll_bracket             D8              axis (0,0,1)            at (352.5, 172.0, 208.0) length 32.0  <- X_roll_jack
+  X_support_fixed            D10.92/12/15.5/17/22/24 axis (1,0,0)            at (250.2, 207.0, 360.0) length 35.5  <- X_ballscrew
+  X_support_fixed            D3.24           axis (0,1,0)            at (265.5, 215.0, 360.0) length 5.7  <- X_ballscrew
+  X_support_fixed            D3.24           axis (0,0,1)            at (265.5, 207.0, 352.0) length 5.7  <- X_ballscrew
+  X_support_float            D10/13.4/19.6   axis (1,0,0)            at (-223.5, 207.0, 360.0) length 8.0  <- X_ballscrew
+  Y_ball_nut                 D16/21.5/22     axis (-0,1,0)           at (0.0, -124.0, 45.0) length 42.0  <- Y_ballscrew
+  Y_ball_nut                 D4.92           axis (0.92,-0,-0.38)    at (-14.5, -108.0, 51.0) length 16.3  <- Y_ballscrew
+  Y_coupling                 D12/21.6        axis (-0,1,-0)          at (0.0, 222.0, 45.0) length 27.0  <- Y_ballscrew
+  Y_coupling                 D14/21.6        axis (0,1,0)            at (0.0, 261.0, 45.0) length 27.0  <- Y_motor
+  Y_rail_L                   D14/20          axis (0,-0,1)           at (-160.0, 260.0, 51.0) length 38.0  <- Work_table
+  Y_rail_R                   D14/20          axis (0,-0,1)           at (160.0, 260.0, 51.0) length 38.0  <- Work_table
+  Y_support_fixed            D10.92/12/15.5/17/22/24 axis (0,1,0)            at (0.0, 187.8, 45.0) length 35.5  <- Y_ballscrew
+  Y_support_fixed            D3.24           axis (-0,-0,1)          at (0.0, 203.0, 37.0) length 5.7  <- Y_ballscrew
+  Y_support_fixed            D3.24           axis (1,-0,0)           at (8.0, 203.0, 45.0) length 5.7  <- Y_ballscrew
+  Z_ball_nut                 D16/21.5/22     axis (0,0,1)            at (-0.0, 79.0, 407.0) length 42.0  <- Z_ballscrew
+  Z_ball_nut                 D4.92           axis (0.92,0.38,0)      at (14.5, 85.0, 423.0) length 16.3  <- Z_ballscrew
   Z_block_L1                 D4              axis (-0,1,-0)          at (-60.0, 78.5, 339.5) length 5.0  <- Z_spacer_L
   Z_block_L2                 D4              axis (-0,1,-0)          at (-60.0, 78.5, 479.5) length 5.0  <- Z_spacer_L
   Z_block_R1                 D4              axis (-0,1,-0)          at (60.0, 78.5, 339.5) length 5.0  <- Z_spacer_R
   Z_block_R2                 D4              axis (-0,1,-0)          at (60.0, 78.5, 479.5) length 5.0  <- Z_spacer_R
+  Z_coupling                 D12/21.6        axis (-0,-0,1)          at (0.0, 79.0, 643.5) length 27.0  <- Z_ballscrew
+  Z_coupling                 D14/21.6        axis (0,0,1)            at (0.0, 79.0, 682.5) length 27.0  <- Z_motor
   Z_pivot_bearing            D1              axis (0,0,1)            at (0.0, 128.0, 456.5) length 3.1  <- X_saddle_plate
+  Z_support_fixed            D10.92/12/15.5/17/22/24 axis (0,0,1)            at (0.0, 79.0, 609.2) length 35.5  <- Z_ballscrew
+  Z_support_fixed            D3.24           axis (-0,1,-0)          at (0.0, 71.0, 624.5) length 5.7  <- Z_ballscrew
+  Z_support_fixed            D3.24           axis (1,-0,0)           at (-8.0, 79.0, 624.5) length 5.7  <- Z_ballscrew
 
-EMPTY HOLES IN BOUGHT PARTS (vendor features, usually unused mounting holes; listed for completeness): 96
+EMPTY HOLES IN BOUGHT PARTS (vendor features, usually unused mounting holes; listed for completeness): 115
   Camera_CS_C_adapter        D25.4           axis (0,0,1)            at (-32.5, -20.0, 386.6) length 5.0
-  Camera_air_fitting         D4/4.8/7.7/7.9  axis (1,0,0)            at (-70.0, -20.0, 213.0) length 13.3
-  Camera_body                D2.08/2.2       axis (-0,-0,1)          at (-21.3, -31.2, 399.7) length 10.1
-  Camera_body                D2.08/2.2       axis (-0,-0,1)          at (-43.7, -31.2, 399.7) length 10.1
-  Camera_body                D2.08/2.2       axis (-0,-0,1)          at (-21.3, -8.8, 399.7) length 10.1
-  Camera_body                D2.08/2.2       axis (-0,-0,1)          at (-43.7, -8.8, 399.7) length 10.1
+  Camera_body                D2.2            axis (-0,-0,1)          at (-21.3, -31.2, 396.2) length 3.2
+  Camera_body                D2.08           axis (-0,-0,1)          at (-21.3, -31.2, 404.1) length 1.2
+  Camera_body                D2.2            axis (-0,-0,1)          at (-43.7, -31.2, 396.2) length 3.2
+  Camera_body                D2.08           axis (-0,-0,1)          at (-43.7, -31.2, 404.1) length 1.2
+  Camera_body                D2.2            axis (-0,-0,1)          at (-21.3, -8.8, 396.2) length 3.2
+  Camera_body                D2.08           axis (-0,-0,1)          at (-21.3, -8.8, 404.1) length 1.2
+  Camera_body                D2.2            axis (-0,-0,1)          at (-43.7, -8.8, 396.2) length 3.2
+  Camera_body                D2.08           axis (-0,-0,1)          at (-43.7, -8.8, 404.1) length 1.2
   Camera_body                D22/25.4        axis (-0,-0,1)          at (-32.5, -20.0, 394.9) length 11.5
   Camera_lens                D17/17.5/20.5/22/23/24.1/25.4 axis (-0,-0,1)          at (-32.5, -20.0, 353.2) length 69.5
   Camera_lens                D2.5            axis (1,0,0)            at (-18.2, -20.0, 380.6) length 0.5
@@ -81,20 +107,18 @@ EMPTY HOLES IN BOUGHT PARTS (vendor features, usually unused mounting holes; lis
   Conduit_mirror_box_fitting D22.2/22.5      axis (1,-0,-0)          at (171.0, 326.0, 99.0) length 36.0
   Conduit_mirror_end_fitting D22.2/22.5      axis (0,1,0)            at (-250.0, 212.0, 99.0) length 36.0
   Feeder_entry_fitting_2     D22.2/22.5      axis (1,-0,-0)          at (-404.5, 410.0, 270.0) length 36.0
-  Mirror_cover_actuator      D3/6.1/6.24/12/13/13.7 axis (0,1,0)            at (-217.0, 182.1, 122.5) length 59.2
+  Mirror_cover_actuator      D6.24/12        axis (0,1,0)            at (-217.0, 159.8, 122.5) length 14.5
   Mirror_cover_actuator      D1.6/2.8        axis (-0,1,-0)          at (-220.0, 207.0, 117.6) length 0.6
   Mirror_cover_actuator      D1.6/2.8        axis (-0,1,-0)          at (-214.0, 207.0, 117.6) length 0.6
-  Mirror_cover_fitting_1     D4/4.8/7.7/7.9  axis (1,0,0)            at (-237.5, 157.0, 122.5) length 13.3
-  Mirror_cover_fitting_2     D4/4.8/7.7/7.9  axis (1,0,0)            at (-237.5, 197.5, 122.5) length 13.3
-  Probe_air_fitting_1        D4/4.8/7.7/7.9  axis (-0,-0,1)          at (21.0, -73.0, 411.0) length 13.3
-  Probe_air_fitting_2        D4/4.8/7.7/7.9  axis (-0,-0,1)          at (1.0, -73.0, 411.0) length 13.3
+  Probe_slide_body           D10             axis (-0,0,1)           at (11.0, -73.0, 402.0) length 2.0
   Probe_slide_body           D3.3            axis (-0,0,1)           at (22.5, -79.5, 399.8) length 5.6
   Probe_slide_body           D3.3            axis (-0,0,1)           at (-0.5, -79.5, 399.8) length 5.6
   Probe_slide_body           D3.3            axis (-0,0,1)           at (-0.5, -66.5, 399.8) length 5.6
   Probe_slide_body           D3.3            axis (-0,0,1)           at (22.5, -66.5, 399.8) length 5.6
-  Probe_slide_body           D4.2/7.5        axis (0,1,-0)           at (22.5, -73.0, 313.0) length 20.0
-  Probe_slide_body           D2.88/4.2       axis (0,1,-0)           at (1.0, -73.0, 390.5) length 19.2
-  Probe_slide_body           D2.88/4.2       axis (0,1,-0)           at (21.0, -73.0, 390.5) length 19.2
+  Probe_slide_body           D2.88/4.2       axis (0,1,-0)           at (1.0, -82.1, 390.5) length 0.9
+  Probe_slide_body           D2.88/4.2       axis (-0,1,0)           at (1.0, -63.8, 390.5) length 0.9
+  Probe_slide_body           D2.88/4.2       axis (0,1,-0)           at (21.0, -82.1, 390.5) length 0.9
+  Probe_slide_body           D2.88/4.2       axis (-0,1,0)           at (21.0, -63.8, 390.5) length 0.9
   Probe_slide_body           D3.3            axis (1,0,0)            at (24.3, -66.5, 320.0) length 5.7
   Probe_slide_body           D3.3            axis (1,0,0)            at (24.3, -79.5, 320.0) length 5.7
   Probe_slide_body           D3.3            axis (1,0,0)            at (24.3, -79.5, 385.0) length 5.7
@@ -107,10 +131,14 @@ EMPTY HOLES IN BOUGHT PARTS (vendor features, usually unused mounting holes; lis
   Probe_slide_table          D3.3            axis (1,-0,-0)          at (-16.3, -67.5, 307.5) length 5.7
   Probe_slide_table          D3.3            axis (1,-0,-0)          at (-16.3, -78.5, 337.5) length 5.7
   Probe_slide_table          D3.3            axis (1,-0,-0)          at (-16.3, -67.5, 337.5) length 5.7
-  X_coupling                 D4.14/5.5       axis (0,0,1)            at (279.5, 221.0, 355.1) length 18.8
-  X_coupling                 D4.14/5.5       axis (0,0,1)            at (279.5, 193.0, 355.1) length 18.8
-  X_coupling                 D4.14/5.5       axis (-0,-0,1)          at (328.5, 193.0, 355.1) length 18.8
-  X_coupling                 D4.14/5.5       axis (-0,-0,1)          at (328.5, 221.0, 355.1) length 18.8
+  X_coupling                 D4.14           axis (0,0,1)            at (279.5, 221.0, 352.6) length 13.8
+  X_coupling                 D5.5            axis (0,0,1)            at (279.5, 221.0, 362.5) length 4.0
+  X_coupling                 D4.14           axis (0,0,1)            at (279.5, 193.0, 352.6) length 13.8
+  X_coupling                 D5.5            axis (0,0,1)            at (279.5, 193.0, 362.5) length 4.0
+  X_coupling                 D4.14           axis (-0,-0,1)          at (328.5, 193.0, 352.6) length 13.8
+  X_coupling                 D5.5            axis (-0,-0,1)          at (328.5, 193.0, 362.5) length 4.0
+  X_coupling                 D4.14           axis (-0,-0,1)          at (328.5, 221.0, 352.6) length 13.8
+  X_coupling                 D5.5            axis (-0,-0,1)          at (328.5, 221.0, 362.5) length 4.0
   X_support_fixed            D6.2/7          axis (1,0,0)            at (259.5, 220.0, 373.1) length 6.0
   X_support_fixed            D6.2/7          axis (1,0,0)            at (259.5, 220.0, 347.0) length 6.0
   X_support_fixed            D6.2/7          axis (1,0,0)            at (259.5, 194.0, 373.1) length 6.0
@@ -119,143 +147,103 @@ EMPTY HOLES IN BOUGHT PARTS (vendor features, usually unused mounting holes; lis
   Y_block_L1                 D1/7.3          axis (-0,-0,1)          at (-160.0, -124.7, 11.2) length 1.1
   Y_block_L1                 D1              axis (-0,-0,1)          at (-160.0, -122.2, 11.7) length 0.5
   Y_block_L1                 D1              axis (-0,-0,1)          at (-160.0, -21.8, 11.7) length 0.5
-  Y_block_L1                 D8.38           axis (1,-0,-0)          at (-160.0, -13.5, 30.5) length 81.9
-  Y_block_L1                 D8.38           axis (1,-0,-0)          at (-160.0, -130.5, 30.5) length 81.9
+  Y_block_L1                 D8.38           axis (1,-0,-0)          at (-195.7, -13.5, 30.5) length 10.4
+  Y_block_L1                 D8.38           axis (1,0,0)            at (-124.3, -13.5, 30.5) length 10.4
+  Y_block_L1                 D8.38           axis (1,-0,-0)          at (-195.7, -130.5, 30.5) length 10.4
+  Y_block_L1                 D8.38           axis (1,0,0)            at (-124.3, -130.5, 30.5) length 10.4
   Y_block_L2                 D1/7.3          axis (0,-0,1)           at (-160.0, 19.3, 11.2) length 1.1
   Y_block_L2                 D1/7.3          axis (0,-0,1)           at (-160.0, 124.7, 11.2) length 1.1
   Y_block_L2                 D1              axis (0,-0,1)           at (-160.0, 122.2, 11.7) length 0.5
   Y_block_L2                 D1              axis (0,-0,1)           at (-160.0, 21.8, 11.7) length 0.5
-  Y_block_L2                 D8.38           axis (1,0,0)            at (-160.0, 13.5, 30.5) length 81.9
-  Y_block_L2                 D8.38           axis (1,0,0)            at (-160.0, 130.5, 30.5) length 81.9
+  Y_block_L2                 D8.38           axis (1,0,-0)           at (-195.7, 13.5, 30.5) length 10.4
+  Y_block_L2                 D8.38           axis (1,0,0)            at (-124.3, 13.5, 30.5) length 10.4
+  Y_block_L2                 D8.38           axis (1,0,-0)           at (-195.7, 130.5, 30.5) length 10.4
+  Y_block_L2                 D8.38           axis (1,0,0)            at (-124.3, 130.5, 30.5) length 10.4
   Y_block_R1                 D1/7.3          axis (-0,-0,1)          at (160.0, -19.3, 11.2) length 1.1
   Y_block_R1                 D1/7.3          axis (-0,-0,1)          at (160.0, -124.7, 11.2) length 1.1
   Y_block_R1                 D1              axis (-0,-0,1)          at (160.0, -122.2, 11.7) length 0.5
   Y_block_R1                 D1              axis (-0,-0,1)          at (160.0, -21.8, 11.7) length 0.5
-  Y_block_R1                 D8.38           axis (1,-0,-0)          at (160.0, -13.5, 30.5) length 81.9
-  Y_block_R1                 D8.38           axis (1,-0,-0)          at (160.0, -130.5, 30.5) length 81.9
+  Y_block_R1                 D8.38           axis (1,-0,-0)          at (124.3, -13.5, 30.5) length 10.4
+  Y_block_R1                 D8.38           axis (1,0,0)            at (195.7, -13.5, 30.5) length 10.4
+  Y_block_R1                 D8.38           axis (1,-0,-0)          at (124.3, -130.5, 30.5) length 10.4
+  Y_block_R1                 D8.38           axis (1,0,0)            at (195.7, -130.5, 30.5) length 10.4
   Y_block_R2                 D1/7.3          axis (0,-0,1)           at (160.0, 19.3, 11.2) length 1.1
   Y_block_R2                 D1/7.3          axis (0,-0,1)           at (160.0, 124.7, 11.2) length 1.1
   Y_block_R2                 D1              axis (0,-0,1)           at (160.0, 122.2, 11.7) length 0.5
   Y_block_R2                 D1              axis (0,-0,1)           at (160.0, 21.8, 11.7) length 0.5
-  Y_block_R2                 D8.38           axis (1,0,0)            at (160.0, 13.5, 30.5) length 81.9
-  Y_block_R2                 D8.38           axis (1,0,0)            at (160.0, 130.5, 30.5) length 81.9
-  Y_coupling                 D4.14/5.5       axis (1,0,-0)           at (-4.9, 217.0, 59.0) length 18.8
-  Y_coupling                 D4.14/5.5       axis (1,0,-0)           at (-4.9, 217.0, 31.0) length 18.8
-  Y_coupling                 D4.14/5.5       axis (1,-0,-0)          at (-4.9, 266.0, 31.0) length 18.8
-  Y_coupling                 D4.14/5.5       axis (1,-0,-0)          at (-4.9, 266.0, 59.0) length 18.8
+  Y_block_R2                 D8.38           axis (1,0,-0)           at (124.3, 13.5, 30.5) length 10.4
+  Y_block_R2                 D8.38           axis (1,0,0)            at (195.7, 13.5, 30.5) length 10.4
+  Y_block_R2                 D8.38           axis (1,0,-0)           at (124.3, 130.5, 30.5) length 10.4
+  Y_block_R2                 D8.38           axis (1,0,0)            at (195.7, 130.5, 30.5) length 10.4
+  Y_coupling                 D4.14           axis (1,0,-0)           at (-7.4, 217.0, 59.0) length 13.8
+  Y_coupling                 D5.5            axis (1,0,-0)           at (2.5, 217.0, 59.0) length 4.0
+  Y_coupling                 D4.14           axis (1,0,-0)           at (-7.4, 217.0, 31.0) length 13.8
+  Y_coupling                 D5.5            axis (1,0,-0)           at (2.5, 217.0, 31.0) length 4.0
+  Y_coupling                 D4.14           axis (1,-0,-0)          at (-7.4, 266.0, 31.0) length 13.8
+  Y_coupling                 D5.5            axis (1,-0,-0)          at (2.5, 266.0, 31.0) length 4.0
+  Y_coupling                 D4.14           axis (1,-0,-0)          at (-7.4, 266.0, 59.0) length 13.8
+  Y_coupling                 D5.5            axis (1,-0,-0)          at (2.5, 266.0, 59.0) length 4.0
   Y_rail_L                   D14/20          axis (0,-0,1)           at (-160.0, 365.0, 51.0) length 38.0
-  Y_rail_L                   D14/20          axis (0,-0,1)           at (-160.0, 260.0, 51.0) length 38.0
   Y_rail_L                   D14/20          axis (0,-0,1)           at (-160.0, -265.0, 51.0) length 38.0
   Y_rail_R                   D14/20          axis (0,-0,1)           at (160.0, 365.0, 51.0) length 38.0
-  Y_rail_R                   D14/20          axis (0,-0,1)           at (160.0, 260.0, 51.0) length 38.0
   Y_rail_R                   D14/20          axis (0,-0,1)           at (160.0, -265.0, 51.0) length 38.0
   Y_support_fixed            D6.2/7          axis (-0,1,-0)          at (-13.0, 197.0, 32.0) length 6.0
   Y_support_fixed            D6.2/7          axis (-0,1,-0)          at (13.0, 197.0, 32.0) length 6.0
   Y_support_fixed            D6.2/7          axis (-0,1,-0)          at (-13.0, 197.0, 58.0) length 6.0
   Y_support_fixed            D6.2/7          axis (-0,1,-0)          at (13.0, 197.0, 58.0) length 6.0
-  Z_coupling                 D4.14/5.5       axis (0,1,0)            at (14.0, 74.1, 638.5) length 18.8
-  Z_coupling                 D4.14/5.5       axis (0,1,0)            at (-14.0, 74.1, 638.5) length 18.8
-  Z_coupling                 D4.14/5.5       axis (-0,1,-0)          at (-14.0, 74.1, 687.5) length 18.8
-  Z_coupling                 D4.14/5.5       axis (-0,1,-0)          at (14.0, 74.1, 687.5) length 18.8
+  Z_coupling                 D4.14           axis (0,1,0)            at (14.0, 71.6, 638.5) length 13.8
+  Z_coupling                 D5.5            axis (0,1,0)            at (14.0, 81.5, 638.5) length 4.0
+  Z_coupling                 D4.14           axis (0,1,0)            at (-14.0, 71.6, 638.5) length 13.8
+  Z_coupling                 D5.5            axis (0,1,0)            at (-14.0, 81.5, 638.5) length 4.0
+  Z_coupling                 D4.14           axis (-0,1,-0)          at (-14.0, 71.6, 687.5) length 13.8
+  Z_coupling                 D5.5            axis (-0,1,-0)          at (-14.0, 81.5, 687.5) length 4.0
+  Z_coupling                 D4.14           axis (-0,1,-0)          at (14.0, 71.6, 687.5) length 13.8
+  Z_coupling                 D5.5            axis (-0,1,-0)          at (14.0, 81.5, 687.5) length 4.0
   Z_support_fixed            D6.2/7          axis (0,-0,1)           at (13.0, 66.0, 618.5) length 6.0
   Z_support_fixed            D6.2/7          axis (0,-0,1)           at (-13.0, 66.0, 618.5) length 6.0
   Z_support_fixed            D6.2/7          axis (0,-0,1)           at (13.0, 92.0, 618.5) length 6.0
   Z_support_fixed            D6.2/7          axis (0,-0,1)           at (-13.0, 92.0, 618.5) length 6.0
 
-FASTENERS RUNNING INTO SOLID MATERIAL (missing / undersized hole): 3
-  X_ballscrew                    in X_support_fixed            136.5 mm3
-  Y_ballscrew                    in Y_support_fixed            136.5 mm3
-  Z_ballscrew                    in Z_support_fixed            136.5 mm3
+FASTENERS RUNNING INTO SOLID MATERIAL (missing / undersized hole): 0
 
-FASTENERS CLAMPING FEWER THAN TWO PARTS (floating, or the mating hole / part missing): 81
-  Box_hang_screw_1               touches nothing
-  Box_hang_screw_10              touches nothing
-  Box_hang_screw_11              touches nothing
-  Box_hang_screw_12              touches nothing
-  Box_hang_screw_13              touches nothing
-  Box_hang_screw_14              touches nothing
-  Box_hang_screw_15              touches nothing
-  Box_hang_screw_16              touches nothing
-  Box_hang_screw_17              touches nothing
-  Box_hang_screw_18              touches nothing
-  Box_hang_screw_19              touches nothing
-  Box_hang_screw_2               touches nothing
-  Box_hang_screw_20              touches nothing
-  Box_hang_screw_3               touches nothing
-  Box_hang_screw_4               touches nothing
-  Box_hang_screw_5               touches nothing
-  Box_hang_screw_6               touches nothing
-  Box_hang_screw_7               touches nothing
-  Box_hang_screw_8               touches nothing
-  Box_hang_screw_9               touches nothing
-  Camera_bracket_bolt_1          touches Camera_bracket
-  Camera_bracket_bolt_2          touches Camera_bracket
-  Conduit_X_roof_tab_bolt_1      touches Conduit_X_roof_tab
-  Conduit_X_roof_tab_bolt_2      touches Conduit_X_roof_tab
+FASTENERS CLAMPING FEWER THAN TWO PARTS (floating, or the mating hole / part missing): 30
+  Box_hang_screw_1               touches Box_top_plate
+  Box_hang_screw_10              touches Box_top_plate
+  Box_hang_screw_11              touches Box_top_plate
+  Box_hang_screw_12              touches Box_top_plate
+  Box_hang_screw_13              touches Box_top_plate
+  Box_hang_screw_14              touches Box_top_plate
+  Box_hang_screw_15              touches Box_top_plate
+  Box_hang_screw_16              touches Box_top_plate
+  Box_hang_screw_17              touches Box_top_plate
+  Box_hang_screw_18              touches Box_top_plate
+  Box_hang_screw_19              touches Box_top_plate
+  Box_hang_screw_2               touches Box_top_plate
+  Box_hang_screw_20              touches Box_top_plate
+  Box_hang_screw_3               touches Box_top_plate
+  Box_hang_screw_4               touches Box_top_plate
+  Box_hang_screw_5               touches Box_top_plate
+  Box_hang_screw_6               touches Box_top_plate
+  Box_hang_screw_7               touches Box_top_plate
+  Box_hang_screw_8               touches Box_top_plate
+  Box_hang_screw_9               touches Box_top_plate
   Conduit_Y_top_bracket_bolt_1   touches Conduit_Y_top_bracket
   Conduit_Y_top_bracket_bolt_2   touches Conduit_Y_top_bracket
-  Foot_col_bolt_L1               touches Gantry_column_L
-  Foot_col_bolt_L2               touches Gantry_column_L
-  Foot_col_bolt_L3               touches Gantry_column_L
-  Foot_col_bolt_L4               touches Gantry_column_L
-  Foot_col_bolt_R1               touches Gantry_column_R
-  Foot_col_bolt_R2               touches Gantry_column_R
-  Foot_col_bolt_R3               touches Gantry_column_R
-  Foot_col_bolt_R4               touches Gantry_column_R
   Mirror_bracket_bolt_1          touches Mirror_bracket
   Mirror_bracket_bolt_2          touches Mirror_bracket
-  Probe_pinch_bolt               touches Probe_stem
   Spindle_pinch_screw_1          touches Spindle_clamp
   Spindle_pinch_screw_2          touches Spindle_clamp
-  Table_cable_end_box_bolt_1     touches Work_table
-  Table_cable_end_box_bolt_2     touches Work_table
-  X_plate_bolt_L1                touches X_base_plate
-  X_plate_bolt_L2                touches X_base_plate
-  X_plate_bolt_L3                touches X_base_plate
-  X_plate_bolt_L4                touches X_base_plate
-  X_plate_bolt_R1                touches X_base_plate
-  X_plate_bolt_R2                touches X_base_plate
-  X_plate_bolt_R3                touches X_base_plate
-  X_plate_bolt_R4                touches X_base_plate
   X_roll_bracket_bolt_1          touches X_roll_bracket
   X_roll_bracket_bolt_2          touches X_roll_bracket
-  X_support_fixed_bolt_1         touches X_base_plate
-  X_support_fixed_bolt_2         touches X_base_plate
-  X_support_float_bolt_1         touches X_base_plate
-  X_support_float_bolt_2         touches X_base_plate
-  Y_block_bolt_L1_-130_-102      touches Y_block_L1
-  Y_block_bolt_L1_-130_-42       touches Y_block_L1
-  Y_block_bolt_L1_-190_-102      touches Y_block_L1
-  Y_block_bolt_L1_-190_-42       touches Y_block_L1
-  Y_block_bolt_L2_-130_102       touches Y_block_L2
-  Y_block_bolt_L2_-130_42        touches Y_block_L2
-  Y_block_bolt_L2_-190_102       touches Y_block_L2
-  Y_block_bolt_L2_-190_42        touches Y_block_L2
-  Y_block_bolt_R1_130_-102       touches Y_block_R1
-  Y_block_bolt_R1_130_-42        touches Y_block_R1
-  Y_block_bolt_R1_190_-102       touches Y_block_R1
-  Y_block_bolt_R1_190_-42        touches Y_block_R1
-  Y_block_bolt_R2_130_102        touches Y_block_R2
-  Y_block_bolt_R2_130_42         touches Y_block_R2
-  Y_block_bolt_R2_190_102        touches Y_block_R2
-  Y_block_bolt_R2_190_42         touches Y_block_R2
   Y_block_ref_pin_1              touches Datum_base_plate
   Y_block_ref_pin_4              touches Datum_base_plate
-  Y_nut_mount_bolt_1             touches Y_nut_bracket
-  Y_nut_mount_bolt_2             touches Y_nut_bracket
-  Y_nut_mount_bolt_3             touches Y_nut_bracket
-  Y_nut_mount_bolt_4             touches Y_nut_bracket
-  Y_support_fixed_bolt_1         touches Work_table
-  Y_support_fixed_bolt_2         touches Work_table
-  Z_support_fixed_bolt_1         touches X_carriage_plate
-  Z_support_fixed_bolt_2         touches X_carriage_plate
 
 LOCATING PINS AND WHAT THEY LOCATE: 47
-  Probe_pinch_bolt         Probe_stem
-  Spindle_bolt_1           Z_slide_plate / Spindle_mount_plate
-  Spindle_bolt_2           Z_slide_plate / Spindle_mount_plate
-  Spindle_bolt_3           Z_slide_plate / Spindle_mount_plate
-  Spindle_bolt_4           Z_slide_plate / Spindle_mount_plate
+  Probe_pinch_bolt         Probe_body / Probe_stem
+  Spindle_bolt_1           Z_slide_plate / Spindle_mount_plate / Spindle_shim_1
+  Spindle_bolt_2           Z_slide_plate / Spindle_mount_plate / Spindle_shim_2
+  Spindle_bolt_3           Z_slide_plate / Spindle_mount_plate / Spindle_shim_3
+  Spindle_bolt_4           Z_slide_plate / Spindle_mount_plate / Spindle_shim_4
   Spindle_clamp_bolt_1     Spindle_clamp / Spindle_mount_plate
   Spindle_clamp_bolt_2     Spindle_clamp / Spindle_mount_plate
   Spindle_clamp_bolt_3     Spindle_clamp / Spindle_mount_plate
@@ -300,12 +288,20 @@ LOCATING PINS AND WHAT THEY LOCATE: 47
   Z_ref_pin_3              X_carriage_plate / Z_rail_L
 
 JOINTS (part pairs held by fasteners: count):
+  Box_top_plate              + Box_top_shim_L             4
+  Box_top_plate              + Box_top_shim_R             4
+  Box_top_plate              + Conduit_X_roof_tab         2
   Box_top_plate              + Feeder_entry_plate         3
   Box_top_plate              + Gantry_column_L            4
   Box_top_plate              + Gantry_column_R            4
+  Box_top_shim_L             + Gantry_column_L            4
+  Box_top_shim_R             + Gantry_column_R            4
   Camera_bracket             + Camera_bracket_cap         2
+  Camera_bracket             + Spindle_mount_plate        2
   Column_foot_L              + Datum_base_plate           4
+  Column_foot_L              + Gantry_column_L            4
   Column_foot_R              + Datum_base_plate           4
+  Column_foot_R              + Gantry_column_R            4
   Column_foot_R              + Yaw_push_block             2
   Conduit_X_carrier          + X_saddle_plate             4
   Conduit_Y_base_tray        + Datum_base_plate           3
@@ -314,11 +310,16 @@ JOINTS (part pairs held by fasteners: count):
   Conduit_Y_yoke_R           + Y_motor_block              2
   Conduit_head_bracket       + Spindle_clamp              4
   Conduit_mirror_bracket     + Work_table                 1
-  Datum_base_plate           + Y_block_L1                 1
-  Datum_base_plate           + Y_block_L2                 1
+  Datum_base_plate           + Y_block_L1                 5
+  Datum_base_plate           + Y_block_L2                 5
+  Datum_base_plate           + Y_block_R1                 4
+  Datum_base_plate           + Y_block_R2                 4
+  Datum_base_plate           + Y_nut_bracket              4
   Datum_base_plate           + Yaw_push_block             2
-  Gantry_column_L            + X_base_plate               1
+  Gantry_column_L            + X_base_plate               5
+  Gantry_column_R            + X_base_plate               4
   Mirror_bracket             + Mirror_cover_actuator      2
+  Probe_body                 + Probe_stem                 1
   Probe_holder               + Probe_slide_table          4
   Probe_holder               + Probe_stem                 2
   Probe_slide_body           + Spindle_clamp              2
@@ -328,43 +329,69 @@ JOINTS (part pairs held by fasteners: count):
   Spindle_mount_plate        + Spindle_pivot_bearing      1
   Spindle_mount_plate        + Spindle_roll_block_L       1
   Spindle_mount_plate        + Spindle_roll_block_R       1
+  Spindle_mount_plate        + Spindle_shim_1             1
+  Spindle_mount_plate        + Spindle_shim_2             1
+  Spindle_mount_plate        + Spindle_shim_3             1
+  Spindle_mount_plate        + Spindle_shim_4             1
   Spindle_mount_plate        + Z_slide_plate              8
   Spindle_pivot_bearing      + Z_slide_plate              1
   Spindle_roll_block_L       + Z_slide_plate              1
   Spindle_roll_block_R       + Z_slide_plate              1
+  Spindle_shim_1             + Z_slide_plate              1
+  Spindle_shim_2             + Z_slide_plate              1
+  Spindle_shim_3             + Z_slide_plate              1
+  Spindle_shim_4             + Z_slide_plate              1
+  Table_cable_end_box        + Work_table                 2
   Work_table                 + Y_motor_block              4
   Work_table                 + Y_rail_L                   10
   Work_table                 + Y_rail_R                   10
+  Work_table                 + Y_support_fixed            2
   X_ball_nut                 + X_nut_bracket              6
-  X_ball_nut                 + X_support_fixed            1
-  X_ball_nut                 + X_support_float            1
   X_base_plate               + X_motor_block              4
   X_base_plate               + X_rail_1                   16
   X_base_plate               + X_rail_2                   16
+  X_base_plate               + X_support_fixed            2
+  X_base_plate               + X_support_float            2
   X_block_11                 + X_saddle_plate             4
   X_block_12                 + X_saddle_plate             4
   X_block_21                 + X_saddle_plate             4
   X_block_22                 + X_saddle_plate             4
   X_carriage_plate           + X_saddle_plate             9
+  X_carriage_plate           + Z_epoxy_pad_1              1
+  X_carriage_plate           + Z_epoxy_pad_2              1
+  X_carriage_plate           + Z_epoxy_pad_3              1
+  X_carriage_plate           + Z_epoxy_pad_4              1
+  X_carriage_plate           + Z_epoxy_pad_5              1
+  X_carriage_plate           + Z_epoxy_pad_6              1
   X_carriage_plate           + Z_motor_plate              4
   X_carriage_plate           + Z_pivot_bearing            1
   X_carriage_plate           + Z_rail_L                   13
   X_carriage_plate           + Z_rail_R                   13
   X_carriage_plate           + Z_roll_block_L             1
   X_carriage_plate           + Z_roll_block_R             1
+  X_carriage_plate           + Z_support_fixed            2
   X_motor                    + X_motor_block              4
   X_nut_bracket              + X_saddle_plate             4
+  X_saddle_plate             + Z_epoxy_pad_1              1
+  X_saddle_plate             + Z_epoxy_pad_2              1
+  X_saddle_plate             + Z_epoxy_pad_3              1
+  X_saddle_plate             + Z_epoxy_pad_4              1
+  X_saddle_plate             + Z_epoxy_pad_5              1
+  X_saddle_plate             + Z_epoxy_pad_6              1
   X_saddle_plate             + Z_roll_block_L             2
   X_saddle_plate             + Z_roll_block_R             2
-  X_support_fixed            + X_support_float            1
   Y_ball_nut                 + Y_nut_bracket              6
-  Y_ball_nut                 + Y_support_fixed            1
   Y_motor                    + Y_motor_block              4
   Z_ball_nut                 + Z_nut_housing              6
-  Z_ball_nut                 + Z_support_fixed            1
   Z_block_L1                 + Z_slide_plate              4
+  Z_block_L1                 + Z_spacer_L                 4
   Z_block_L2                 + Z_slide_plate              4
+  Z_block_L2                 + Z_spacer_L                 4
   Z_block_R1                 + Z_slide_plate              4
+  Z_block_R1                 + Z_spacer_R                 4
   Z_block_R2                 + Z_slide_plate              4
+  Z_block_R2                 + Z_spacer_R                 4
   Z_motor                    + Z_motor_plate              4
   Z_nut_housing              + Z_slide_plate              4
+  Z_slide_plate              + Z_spacer_L                 8
+  Z_slide_plate              + Z_spacer_R                 8
