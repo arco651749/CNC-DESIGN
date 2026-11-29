@@ -1,4 +1,4 @@
-parts: 595   motion classes: static 295 / y 71 / x 114 / z 115
+parts: 600   motion classes: static 295 / y 72 / x 118 / z 115
 
 DESIGN CONTACTS AT HOME (overlap > 1 mm3, review): 10
   Coolant_hose_1 x Coolant_hose_2 : 288 mm3
