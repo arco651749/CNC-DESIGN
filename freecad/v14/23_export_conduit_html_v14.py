@@ -16,6 +16,8 @@ def cls(o):
     if n.startswith(('X_block', 'X_carriage', 'X_ball_nut', 'X_nut_bracket', 'X_saddle', 'Z_')): return 'x'
     return ''
 def colour(n, k):
+    if n.startswith(('Conduit_', 'X_branch_box', 'Table_cable', 'Feeder_entry')):   # cable system = one dark layer (design review)
+        return [0.07, 0.07, 0.08] if re.search(r'(fitting|connector|gland)', n) else [0.22, 0.24, 0.27]
     if n.startswith(('Servo_amp', 'X_motor', 'Y_motor', 'Z_motor')) and 'plate' not in n and 'block' not in n: return [0.2, 0.22, 0.25]
     if n.startswith('Controller'): return [0.1, 0.45, 0.25]
     return {'y': [0.78, 0.62, 0.42], 'x': [0.5, 0.64, 0.8], 'z': [0.62, 0.72, 0.84]}.get(k, [0.68, 0.71, 0.75])
@@ -30,8 +32,10 @@ for o in OBJS:
     if o.TypeId != 'Part::Feature' or o.Shape.isNull() or not o.Shape.Solids: continue
     sh = o.Shape; b = sh.BoundBox
     if o.Label.startswith(('Electrical_panel', 'Servo_amp', 'Controller', 'Board_standoff', 'Panel_standoff', 'Keepout')): continue   # old back plate: replaced by the column box (drawn as its envelope)
-    if sh.Volume < 400 or re.search(r'(bolt|screw|_pin|dowel|epoxy|shim|fitting|tube|reed|nut$)', o.Label, re.I): continue
-    if len(sh.Faces) > 60 and not o.Label.startswith(('Box_top', 'Conduit_', 'Feeder_')):   # vendor-detailed parts as boxes; own sheet parts keep their real outline
+    OWN = ('Conduit_', 'Feeder_entry', 'X_branch_box', 'Table_cable')                # conduit adaptors / glands / boxes are drawn
+    if sh.Volume < 400 or (re.search(r'(bolt|screw|_pin|dowel|epoxy|shim|fitting|tube|reed|nut$)', o.Label, re.I) and not
+            (o.Label.startswith(OWN) and not re.search(r'(bolt|screw)', o.Label))): continue
+    if len(sh.Faces) > 60 and not o.Label.startswith(('Box_top', 'Conduit_', 'Feeder_', 'X_branch_box', 'Table_')):   # vendor-detailed parts as boxes; own sheet parts keep their real outline
         sh = Part.makeBox(b.XLength, b.YLength, b.ZLength, App.Vector(b.XMin, b.YMin, b.ZMin))
     pts, tris = sh.tessellate(max(1.5, 0.012 * max(b.XLength, b.YLength, b.ZLength)))
     c = [int(round(v * 4)) for p in pts for v in (p.x, p.y, p.z)]; idx = [i for t in tris for i in t]; w = 1 if len(pts) < 65536 else 0

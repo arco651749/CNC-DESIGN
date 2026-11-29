@@ -377,6 +377,10 @@ add('Mirror_cover', cv, gl, 'prism cover (SUS t2, bent: lid + skirts on both X s
     'chips off the coated hypotenuse (top and +X); slides 30 toward +Y, clear of the light path, only during tool setting', 'y', 'camera')
 cq = Part.read(os.path.join(ROOT, 'vendor', 'smc', 'CDQ2B12-30DZ', 'CDQ2B12-30DZ.stp'))   # axis z, body z -29..29, rod end +z, ports on +x
 cq.rotate(V(0, 0, 0), V(0, 0, 1), 180); cq.rotate(V(0, 0, 0), V(1, 0, 0), -90)          # -> rod toward +Y, ports on the -X face
+cut('Mirror_cover', cyl('y', 1.7, MY - 17, MY - 11, XC, ZCY))   # D3.4 in the side arm for the rod screw (audit 2026-11-29: was missing)
+add('Mirror_cover_rod_screw', fuse(cyl('y', 1.5, MY - 22, MY - 12, XC, ZCY), cyl('y', 2.75, MY - 12, MY - 10, XC, ZCY)), gl,
+    'M3x10 low-head (DIN 7984) through the cover side arm into the CDQ2B12 rod end (M3 internal thread depth 6, 6 engaged), thread locker',
+    'y', 'fasten')
 cq.translate(V(XC, MY - 48.5, ZCY))
 add('Mirror_cover_actuator', cq, gl,
     'SMC CDQ2B12-30DZ compact cylinder bore 12 stroke 30 with magnet, vendor STEP (catalog p.787: square 25, body 58 = B 28 + stroke, rod D6 '
@@ -598,65 +602,161 @@ def paq(label, size, c, d, motion, group=None):
               Part.makeCylinder(t_ / 2 + 5, 6, c - d * (TB + 6), d)).cut(Part.makeCylinder(cd / 2 + 0.5, paq_len(size) + 20, c - d * 10, d))
     add(label, sh, group or GC, 'KSS %s easy-type conduit adaptor (%s, NYLON 66, with locknut) for %s; sheet hole D%.1f (catalog); body size estimated'
         % (pn, pg, size, 2 * paq_hole(size)), motion, '')
-# Y run: bracket on the Y motor block top (moves with the table), arm back over the motor to the conduit end at (0, 395), z 188
-YA = 200.0 - paq_len('PA-23')                                  # arm top: the adaptor body ends at the conduit end z 200
-yb = fuse(box(-40, 40, 265.0, 279.5, 110.0, 110.0 + TB), box(-25, 25, 279.5 - TB, 279.5, 110.0, YA), box(-25, 25, 279.5 - TB, 412.0, YA - TB, YA),
-          box(-25, -25 + TB, 290.0, 412.0, YA - 18, YA), box(25 - TB, 25, 290.0, 412.0, YA - 18, YA))   # foot, web, arm with side flanges
-yb = yb.cut(Part.makeCylinder(paq_hole('PA-23'), 10, V(0, 395, YA - 8))).cut(Part.makeCylinder(2.75, 10, V(-30, 272, 105))).cut(Part.makeCylinder(2.75, 10, V(30, 272, 105)))
-add('Conduit_Y_bracket', yb, GC, 'SPHC t3 bent: Y conduit end bracket on the Y motor block top (2 x M5), arm 135 back over the motor, '
-    'PAQ-2321 hole D28.6 at (0, 395)', 'y', '')
-bolts_into('Y_motor_block', 'Conduit_Y_bracket', [(-30, 272, 0), (30, 272, 0)], 'z', 110.0, -1)
-paq('Conduit_Y_end_fitting', 'PA-23', (0, 395, YA), (0, 0, 1), 'y')
+# Y run (owner 2026-11-27): rolling loop in the plane x 280, in the gap between the work table (x 220) and the right gantry column (x 312).
+# Lower leg lies in a fixed tray on the datum plate (z 17.25), upper leg ends at the table end box (z 117.25), bend R 50
+# moves half the table travel. A hanging U beside the table cannot work: with 400 travel its loop always meets a gantry column.
+YX, YZL, YZU = 280.0, 17.25, 117.25                            # loop plane, lower / upper leg centre heights (PA-23 OD 28.5), R 50
+# (R 55 -> 50, 2026-11-28: the coolant nozzles at X +182.5 / Z -50 sweep x 244..272 above z 140 over the whole table-end region; the PAQ-2321
+# body / nut and the end box must stay under that, a check at intermediate Y poses found it)
+# The upper leg cannot lie on a tray along the table: the bend rolls along under it (half the table speed) and would cut through the floor.
+# The table tray only carries the moving end and the last ~60 mm of the upper leg (rel. y 200..262); the rest of the upper leg is a free span
+# (up to ~205 mm at Y +150), like every rolling loop. The lower leg lies in a fixed channel on the datum plate; it covers the datum-plate bolt
+# Base_mount_bolt_4 at (272.5, 168), which is therefore a low-head M12 counterbored flush (06). (A tray raised over a standard SHCS head put the
+# upper leg 14 higher, into the coolant nozzle at X +182.5 / Z -50 / Y -250.)
+def sheet_box(parts, t=1.6):                                   # welded sheet box: union of boxes, walls t, open top (lid separate)
+    sh = fuse(*[box(*q) for q in parts]).cut(fuse(*[box(q[0] + t, q[1] - t, q[2] + t, q[3] - t, q[4] + t, q[5] + 5) for q in parts]))
+    return sh.removeSplitter()
+# (owner 2026-11-28) moving end: a small end box at the table right rear corner takes the Y conduit (PAQ-2321 in its front wall) and sends
+# two exposed PA-17 conduits along the table rear (above the Y motor, behind its block, below the table top): a short one to a PAQ-1716 on a
+# bracket on the Y motor block (motor cables), a long one round the left rear corner to a PAQ-1716 beside the mirror-cover cylinder (2 air
+# tubes D4 + auto-switch cable). The box front is at rel. y 225 so that at Y +150 it stays in front of the fixed drop (y 431.75).
+YE = 225.0                                                     # end box front wall (adaptor sheet), adaptor body rel. y 191..225
+YF0 = 163.0                                                    # front end of the conduit lane (bend max. rel. y 157.5)
+yu = fuse(box(220, 223, -20.0, 263.5, 75.0, 113.0),           # web on the table right side face (3 x M5)
+          box(223, 303, YF0, YE - 37.0, 100.0, 103.0), box(300, 303, YF0, YE, 103.0, 125.0), box(255, 258, YF0, YE, 103.0, 120.0))   # short lane + lips
+for y_ in (0.0, 110.0, 220.0): yu = yu.cut(Part.makeCylinder(2.75, 10, V(218.0, y_, 90.0), V(1, 0, 0)))
+add('Conduit_Y_table_tray', yu, GC, 'SPHC t3 bent: Y conduit tray on the work table right side face (3 x M5), short conduit lane x 258..303 '
+    'y 163..188, floor z 100..103 (the rolling bend passes in front of it), lips; the table end box is welded to its web', 'y', '')
+bolts_into('Work_table', 'Conduit_Y_table_tray', [(0, y_, 90) for y_ in (0.0, 110.0, 220.0)], 'x', 220.0, -1)
+PZ17, PY1, PY2, PX0 = 99.0, 292.0, 326.0, 180.0               # PA-17 lanes in one plane z 99 (tops at the table top), pitch 34; end box left face
+EBX = [(223.0, 306.0, YE, 276.0, 79.0, 118.0),                 # low L-body, front arm (top z 118: under the ER11 nut / nozzle sweep at X +182.5)
+       (PX0, 258.0, 264.0, 345.0, 79.0, 118.0)]                # low L-body, rear arm behind the table (x <= 258: 8 clear of the fixed drop at Y +150)
+def chamfered(x0, x1, y0, y1, z0, z1, cx, cz):                 # box with its top-left (-x, +z) edge chamfered 45 deg from (x0, cz) to (cx, z1)
+    tri = Part.Face(Part.makePolygon([V(x0 - 1, y0 - 1, cz - 1), V(x0 - 1, y0 - 1, z1 + 1), V(cx + 2, y0 - 1, z1 + 1), V(x0 - 1, y0 - 1, cz - 1)]))
+    return box(x0, x1, y0, y1, z0, z1).cut(tri.extrude(V(0, y1 - y0 + 2, 0)))
+TUR = (252.0, 306.0, YE, 276.0, 79.0, 143.0, 266.0, 128.0)     # turret around the PAQ-2321 nut (r 23.5 at z 117.25), top z 143, chamfer (252, 128)-(266, 143)
+tout = chamfered(TUR[0], TUR[1], TUR[2], TUR[3], TUR[4], TUR[5], TUR[6], TUR[7])
+tin = chamfered(TUR[0] + 1.6, TUR[1] - 1.6, TUR[2] + 1.6, TUR[3] - 1.6, TUR[4] + 1.6, TUR[5] - 1.6, TUR[6] + 0.66, TUR[7] - 0.66)   # wall 1.6 normal to the chamfer
+eb = fuse(*[box(*q) for q in EBX], tout).cut(fuse(*[box(q[0] + 1.6, q[1] - 1.6, q[2] + 1.6, q[3] - 1.6, q[4] + 1.6, q[5] + (5.0 if k else -1.6))
+    for k, q in enumerate(EBX)], tin)).removeSplitter()   # rear arm open on top (service cover), front arm and turret closed
+eb = eb.cut(Part.makeCylinder(paq_hole('PA-23'), 10, V(YX, YE - 5, YZU), V(0, 1, 0)))
+for y_ in (PY1, PY2): eb = eb.cut(Part.makeCylinder(paq_hole('PA-17'), 10, V(PX0 - 5, y_, PZ17), V(1, 0, 0)))
+for x_ in (190.0, 210.0): eb = eb.cut(Part.makeCylinder(2.75, 10, V(x_, 260.0, 100.0), V(0, 1, 0)))
+add('Table_cable_end_box', eb, GC, 'SPHC t1.6 welded closed end box (L-body + chamfered turret, R3 edges, RAL 7016) at the table right rear corner (welded to the Y tray web, 2 x M5 into the table rear '
+    'face): PAQ-2321 of the Y conduit in the front wall, 2 x PAQ-1716 in the left face of the rear part (Y motor run, mirror-cover run); lid t1.6', 'y', '')
+bolts_into('Work_table', 'Table_cable_end_box', [(x_, 0, 100.0) for x_ in (190.0, 210.0)], 'y', 263.5, -1)
+add('Table_cable_end_box_cover', box(PX0, 258.0, 264.0, 345.0, 118.0, 119.6).cut(tout), GC,
+    'SPHC t1.6 service cover over the rear arm of the end box (top cut out, M4 screws into rivet nuts; cables laid in from the top)', 'y', '')
+paq('Conduit_Y_end_fitting', 'PA-23', (YX, YE, YZU), (0, -1, 0), 'y')
+paq('Conduit_Ymotor_box_fitting', 'PA-17', (PX0, PY1, PZ17), (-1, 0, 0), 'y')
+paq('Conduit_mirror_box_fitting', 'PA-17', (PX0, PY2, PZ17), (-1, 0, 0), 'y')
+# yokes (design review): a mirrored pair of brackets on the Y motor block rear lip carries both lanes over the motor (span 110 between the
+# clamps); the right yoke also carries the Y motor lane's end adaptor (PAQ-1716 at x 73, pointing +x), whose leads drop to the motor
+for side, sg in (('R', 1), ('L', -1)):
+    def xs(a_, b_): return (min(sg * a_, sg * b_), max(sg * a_, sg * b_))
+    yk = fuse(box(*xs(38, 58), 279.5, 282.5, 30.0, 80.0), box(*xs(38, 73), 279.5, PY2 + 16.0, 77.0, 80.0),
+              Part.makeCylinder(14.6, 12, V(sg * 55 - 6, PY2, PZ17), V(1, 0, 0)).cut(Part.makeCylinder(11.1, 12, V(sg * 55 - 6, PY2, PZ17), V(1, 0, 0))),
+              box(*xs(49, 61), PY2 - 6, PY2 + 6, 80.0, 86.0))
+    if sg > 0: yk = yk.fuse(box(70, 73, 279.5, PY1 + 18.0, 77.0, 117.0)).cut(Part.makeCylinder(paq_hole('PA-17'), 10, V(65, PY1, PZ17), V(1, 0, 0)))
+    for z_ in (40.0, 66.0): yk = yk.cut(Part.makeCylinder(2.75, 10, V(sg * 48, 276.0, z_), V(0, 1, 0)))
+    add('Conduit_Y_yoke_' + side, yk.removeSplitter(), GC, 'SPHC t3 bent, RAL 7016: PA-17 yoke on the Y motor block rear lip (2 x M5), shelf under both '
+        'lanes, clamp on the mirror lane' + (', tab with the Y motor lane PAQ-1716 hole D22.7 at (73, %.0f, z %.0f)' % (PY1, PZ17) if sg > 0 else ''), 'y', '')
+    bolts_into('Y_motor_block', 'Conduit_Y_yoke_' + side, [(sg * 48, 0, z_) for z_ in (40.0, 66.0)], 'y', 279.5, -1)
+paq('Conduit_Ymotor_end_fitting', 'PA-17', (73.0, PY1, PZ17), (1, 0, 0), 'y')
+# mirror-cover end: bracket on the table left face, tab at y 203 with PAQ-1716 pointing +y (the tubes and the switch cable go up to the cylinder)
+mb = fuse(box(-223.0, -220.0, 190.0, 212.0, 79.0, 106.0), box(-268.0, -220.0, 190.0, 203.0, 79.0, 82.0), box(-268.0, -232.0, 200.0, 203.0, 79.0, 116.0))
+mb = mb.cut(Part.makeCylinder(paq_hole('PA-17'), 10, V(-250.0, 195.0, PZ17), V(0, 1, 0))).cut(Part.makeCylinder(2.75, 10, V(-226.0, 201.0, 95.0), V(1, 0, 0)))
+add('Conduit_mirror_bracket', mb, GC, 'SPHC t3 bent: PA-17 end bracket on the table left face (M5), PAQ-1716 hole D22.7 at (-250, 203, z %.0f)' % PZ17, 'y', '')
+bolts_into('Work_table', 'Conduit_mirror_bracket', [(0, 201.0, 95.0)], 'x', -220.0, 1)
+paq('Conduit_mirror_end_fitting', 'PA-17', (-250.0, 203.0, PZ17), (0, 1, 0), 'y')
+yl = fuse(box(250, 310, -155.0, 400.0, 0.0, TB), box(250, 253, -155.0, 400.0, TB, 30.0), box(307, 310, -155.0, 400.0, TB, 30.0))   # channel (bend to y -147.5)
+for x_, y_ in ((258, -100), (302, 40), (302, 130)): yl = yl.cut(Part.makeCylinder(2.75, 10, V(x_, y_, -3)))
+add('Conduit_Y_base_tray', yl, GC, 'SPHC t3 bent channel 60 x 30: Y conduit lower tray on the datum plate (3 x M5), y -155..400 (cantilever past the '
+    'plate edges y -145 / 182); lies over the flush low-head bolt Base_mount_bolt_4', '', '')
+bolts_into('Datum_base_plate', 'Conduit_Y_base_tray', [(258, -100, 0), (302, 40, 0), (302, 130, 0)], 'z', 0.0, -1)
 # Z run moving end: bracket on the spindle clamp front face (right half, beside the probe slide), arm at z 455 to the end at (110, -80)
-HA = 470.0 - paq_len('PA-29')                                  # arm top: the adaptor body ends at the conduit end z 470
-hb = fuse(box(40, 78, -63.0 - TB, -63.0, 310.0, HA), box(40, 140, -102.0, -63.0, HA - TB, HA), box(137, 140, -102.0, -63.0, HA - 18, HA))   # side flange 3.5 clear of the PAQ-2929 body (r 23.5)
-hb = hb.cut(Part.makeCylinder(paq_hole('PA-29'), 10, V(110, -80, HA - 8)))
+HA = 470.0 - paq_len('PA-23')                                  # arm top z 425.6; the adaptor hangs UNDER the arm (body z 378..422.6), the conduit
+# comes up into its lower end at z 378 (before: body on top of the arm with the conduit passing up through the sheet hole, wrong)
+HX = 110.0                                                     # Z side plane: Z run PA-23 (OD 28.5) 5.75 clear of the Z slide plate (x <= 90) and of
+# the right column at X +182.5 (x >= 130 relative); PA-29 (OD 34.5) left only 2.75 / 1.25
+hb = fuse(box(40, 78, -63.0 - TB, -63.0, 310.0, HA),            # web on the spindle clamp front face
+          box(40, HX, -106.0, -63.0, HA - TB, HA),               # arm ...
+          Part.makeCylinder(26.0, TB, V(HX, -80, HA - TB)).common(box(HX - 30, HX + 30, -110.0, -63.0, HA - TB, HA)),   # ... end concentric with the adaptor
+          box(40, HX - 26.0, -106.0, -106.0 + TB, HA - 18, HA))   # stiffening flange along the front edge
+hb = hb.removeSplitter().cut(Part.makeCylinder(paq_hole('PA-23'), 10, V(HX, -80, HA - 8)))
 for x_, z_ in ((56, 318), (56, 368), (72, 318), (72, 368)): hb = hb.cut(Part.makeCylinder(2.75, 10, V(x_, -70, z_), V(0, 1, 0)))
 add('Conduit_head_bracket', hb, GC, 'SPHC t3 bent: Z conduit end bracket on the spindle clamp front face (4 x M5, right half; the probe slide is '
-    'on the left half), arm to the conduit end, PAQ-2929 hole D37.3 at (110, -80)', 'z', '')
+    'on the left half), arm with its end concentric with the PAQ-2321 (R26) at (110, -80), front stiffening flange', 'z', '')
 bolts_into('Spindle_clamp', 'Conduit_head_bracket', [(x_, 0, z_) for x_, z_ in ((56, 318), (56, 368), (72, 318), (72, 368))], 'y', -63.0, 1)   # x >= 56: wall to the spindle bore > 20
-paq('Conduit_head_end_fitting', 'PA-29', (110, -80, HA), (0, 0, 1), 'z')
-# X carriage: front bracket on the saddle ear front face (beside the Z roll block), shelf at z 697..700 with a conduit clamp at (110, 40)
-cb = fuse(box(102, 118, 122.0 - TB, 122.0, 560.0, 650.0), box(102, 142, 122.0 - TB, 122.0, 640.0, 650.0), box(124, 142, 122.0 - TB, 122.0, 640.0, 700.0),
-          box(90, 142, 22.0, 122.0, 697.0, 700.0))   # flange on the saddle body (x <= 120), around the Z roll block, shelf over the Z module
-cb = cb.cut(Part.makeCylinder(18.0, 10, V(110, 40, 690)))
-for z_ in (575, 630): cb = cb.cut(Part.makeCylinder(2.75, 10, V(110, 115, z_), V(0, 1, 0)))
-add('Conduit_carriage_bracket', cb, GC, 'SPHC t3 bent: on the saddle ear front face (2 x M5, beside the Z roll block), shelf at z 697..700 over '
-    'the Z module; the conduit passes down through a clamp at (110, 40) to the tool-head loop', 'x', '')
-bolts_into('X_saddle_plate', 'Conduit_carriage_bracket', [(110, 0, 575), (110, 0, 630)], 'y', 122.0, 1)
-add('Conduit_carriage_clamp', Part.makeCylinder(23, 14, V(110, 40, 700.0)).cut(Part.makeCylinder(17.5, 14, V(110, 40, 700.0))), GC,
-    'conduit clamp for PA-29 (KSS 浪管固定座 / fixing head) on the carriage shelf - size to confirm from the KSS catalog', 'x', '')
-# X carriage: rear arm on the saddle ear back face, over the X base plate and the box top plate, down to the loop's moving-leg clamp
+paq('Conduit_head_end_fitting', 'PA-23', (HX, -80, HA - TB), (0, 0, -1), 'z')
+# X carriage (owner 2026-11-28: conduit visible and styled; design review): the roof loop now folds LEFT, so the conduit reaches the carriage
+# heading +x at (34, 230, z 522). One R 60 upturn (bend A, plane y 230) puts it into the plane x 114; there it rises behind the saddle, bends
+# forward over the saddle (bend B, R 60) into a small branch box, and the Z run drops from the box floor in the same plane to the tool head.
+# Carrier = one SPHC t3 welded part, anthracite: rear web (backdrop behind the leg, bend A and the riser, carries both clamps), side fin
+# (quarter-sheave outline behind bend B, welded to the box), saddle flange (4 x M5 in the old arm holes).
 ZT_ = 494.0 + 34.5 / 2 + 10.75                                # X loop centre height (roof adaptor body and nut clear of the plate)
-ra = fuse(box(60, 118, 134.0, 134.0 + TB, 560.0, 703.0), box(45, 118, 134.0, 255.0, 700.0, 703.0), box(45, 100, 252.0, 255.0, 500.0, 703.0))
-for x_, z_ in ((72, 580), (106, 580), (72, 640), (106, 640)): ra = ra.cut(Part.makeCylinder(2.75, 10, V(x_, 130, z_), V(0, 1, 0)))
-add('Conduit_X_arm', ra, GC, 'SPHC t3 bent: X conduit carriage arm on the saddle ear back face (4 x M5), back over the box top plate, '
-    'holds the moving leg of the rolling loop (clamp at x 60..100, y 230)', 'x', '')
-bolts_into('X_saddle_plate', 'Conduit_X_arm', [(x_, 0, z_) for x_, z_ in ((72, 580), (106, 580), (72, 640), (106, 640))], 'y', 134.0, -1)
-add('Conduit_X_arm_clamp', box(62, 98, 230 - 23, 252.0, ZT_ - 20, ZT_ + 23).cut(Part.makeCylinder(17.5, 40, V(60, 230, ZT_), V(1, 0, 0))), GC,
-    'conduit clamp for PA-29 (KSS fixing base) on the carriage arm: moving end of the rolling loop - size to confirm', 'x', '')
+XCR, ZTOP = HX, 743.5                                          # conduit plane x 110, centre height of the run into the box
+web = box(14, 138, 262.0, 265.0, 500.0, 705.0)               # bend A centre (50, z 582): outer edge R88, inner corner R25.5
+notch = box(14, 75.5, 262.0, 265.0, 556.5, 705.0).cut(box(50, 75.5, 262.0, 265.0, 556.5, 582.0).cut(Part.makeCylinder(25.5, 3, V(50, 262.0, 582.0), V(0, 1, 0))))
+outer = box(50, 138, 262.0, 265.0, 494.0, 582.0).cut(Part.makeCylinder(88.0, 3, V(50, 262.0, 582.0), V(0, 1, 0)))
+web = web.cut(notch).cut(outer)
+fin = box(81, 84, 100.0, 262.0, 565.0, 778.0).cut(box(81, 84, 100.0, 137.0, 565.0, 712.0))
+fin = fin.cut(box(81, 84, 170.0, 262.0, 683.5, 778.0).cut(Part.makeCylinder(94.5, 3, V(81, 170.0, 683.5), V(1, 0, 0))))
+fl = box(60, 118, 134.0, 137.0, 565.0, 660.0)
+for x_, z_ in ((72, 580), (106, 580), (72, 640), (106, 640)): fl = fl.cut(Part.makeCylinder(2.75, 10, V(x_, 130, z_), V(0, 1, 0)))
+add('Conduit_X_carrier', fuse(web, fin, fl).removeSplitter(), GC, 'SPHC t3 laser-cut, welded conduit carrier on the X saddle, powder coat RAL 7016: '
+    'rear web y 262..265 (backdrop of the loop end, bend A R60 and the riser; both PA-29 clamps), side fin x 81..84 (quarter-sheave outline '
+    'concentric with bend B, welded to the branch box), saddle flange 4 x M5', 'x', '')
+bolts_into('X_saddle_plate', 'Conduit_X_carrier', [(x_, 0, z_) for x_, z_ in ((72, 580), (106, 580), (72, 640), (106, 640))], 'y', 134.0, -1)
+JB = [(84.0, 142.0, 14.0, 100.0, 712.0, 778.0)]                # branch box: right face flush with the saddle edge x 142, top flush with the fin
+jb = sheet_box(JB).cut(Part.makeCylinder(paq_hole('PA-29'), 10, V(XCR, 95.0, ZTOP), V(0, 1, 0))).cut(Part.makeCylinder(paq_hole('PA-23'), 10, V(XCR, 40, 707.0)))
+JG = (84.0, 70.0, 748.0)                                       # Z motor gland in the left wall, facing the motor side (x 30)
+jb = jb.cut(Part.makeCylinder(12.5, 10, V(JG[0] - 5, JG[1], JG[2]), V(1, 0, 0)))
+add('X_branch_box', jb, GC, 'SPHC t1.6 U-bent branch box 58 x 86 x 66, R3 edges, RAL 7016, welded to the carrier fin: PAQ-2929 in the rear wall '
+    '(conduit from the roof loop), PAQ-2321 in the floor at (110, 40) (Z run, PA-23), M25 gland in the left wall (Z motor cables), blank front', 'x', '')
+add('X_branch_box_lid', box(84.0, 142.0, 14.0, 100.0, 778.0, 779.6), GC, 'SPHC t1.6 lid of the branch box, 4 x M4 stainless button head', 'x', '')
+def ring_clamp(label, c, d, rib, flange, screws, r=17.25):     # conduit clamp (KSS fixing base placeholder): ring + rib + flange on the web
+    c = V(*c); d = V(*d)
+    sh = Part.makeCylinder(r + 4.0, 14, c - d * 7, d).cut(Part.makeCylinder(r + 0.5, 14, c - d * 7, d)).fuse(box(*rib)).fuse(box(*flange))
+    for x_, z_ in screws: sh = sh.cut(Part.makeCylinder(2.75, 10, V(x_, 255.0, z_), V(0, 1, 0)))
+    add(label, sh.removeSplitter(), GC, 'conduit clamp for PA-29 (KSS fixing base / 浪管固定座), RAL 7016, 2 x M5 through the carrier web with '
+        'nuts behind - size to confirm from the KSS catalog', 'x', '')
+    for k, (x_, z_) in enumerate(screws, 1):                   # M5x16 SHCS: head on the flange front (y 254..259), nut behind the web (y 265..269)
+        add('%s_bolt_%d' % (label, k), fuse(Part.makeCylinder(2.5, 16, V(x_, 254.5, z_), V(0, 1, 0)), Part.makeCylinder(4.25, 5, V(x_, 254.0, z_), V(0, 1, 0)),
+            Part.makeCylinder(4.6, 4, V(x_, 265.0, z_), V(0, 1, 0))), GC, 'M5x16 SHCS + nut: conduit clamp to the carrier web', 'x', 'fasten')
+        cut('Conduit_X_carrier', Part.makeCylinder(2.75, 10, V(x_, 258.0, z_), V(0, 1, 0)))
+ring_clamp('Conduit_X_moving_clamp', (34.0, 230.0, ZT_), (1, 0, 0), (27.0, 41.0, 250.0, 259.0, ZT_ - 8, ZT_ + 8),
+           (24.0, 44.0, 259.0, 262.0, ZT_ - 22, ZT_ + 32), [(34.0, ZT_ + 26.0), (34.0, ZT_ - 16.0)])
+ring_clamp('Conduit_X_riser_clamp', (XCR, 230.0, 635.0), (0, 0, 1), (100.0, 120.0, 250.0, 259.0, 628.0, 642.0),
+           (100.0, 120.0, 259.0, 262.0, 598.0, 672.0), [(XCR, 605.0), (XCR, 665.0)])
+paq('Conduit_X_box_fitting', 'PA-29', (XCR, 100.0, ZTOP), (0, 1, 0), 'x')
+paq('Conduit_ZB_top_fitting', 'PA-23', (XCR, 40, 712.0), (0, 0, -1), 'x')
+add('X_branch_box_gland', fuse(Part.makeCylinder(12.5, 9, V(JG[0] + 7, JG[1], JG[2]), V(-1, 0, 0)), Part.makeCylinder(16.0, 10, V(JG[0], JG[1], JG[2]), V(-1, 0, 0)),
+    Part.makeCylinder(13.0, 6, V(JG[0] - 10, JG[1], JG[2]), V(-1, 0, 0))), GC,
+    'cable gland M25x1.5 nylon, black, with locknut and multi-hole seal (e.g. LAPP SKINTOP ST-M 25x1.5 + multi-hole insert): Z motor power, brake '
+    'and encoder leads; size estimated, confirm on the vendor drawing', 'x', '')
 # roof: 90 deg elbow connector in the box top plate gland (50, 390) and a clamp on the fixed leg
 # roof: KSS has no 90 deg adaptor on the catalog page -> a bent tab on the box top plate carries a straight PAQ-2929 along +x (the fixed
 # leg starts at its body end); the cables leave the adaptor toward -x and drop through the plate hole at (0, 390)
-rt = fuse(box(25, 50, 365.0, 415.0, 494.0, 494.0 + TB), box(50 - TB, 50, 365.0, 415.0, 494.0, ZT_ + 30))
-rt = rt.cut(Part.makeCylinder(paq_hole('PA-29'), 10, V(40, 390, ZT_), V(1, 0, 0)))
+rt = fuse(box(-50, -25, 365.0, 415.0, 494.0, 494.0 + TB), box(-50, -50 + TB, 365.0, 415.0, 494.0, ZT_ + 30))   # mirrored: the loop folds LEFT (2026-11-28)
+rt = rt.cut(Part.makeCylinder(paq_hole('PA-29'), 10, V(-55, 390, ZT_), V(1, 0, 0)))
 for y_ in (375.0, 405.0):
-    rt = rt.cut(Part.makeCylinder(2.75, 10, V(32, y_, 490))); cut('Box_top_plate', Part.makeCylinder(2.75, 10, V(32, y_, 488)))
-    add('Conduit_X_roof_tab_bolt_%d' % (1 if y_ < 390 else 2), fuse(Part.makeCylinder(2.5, 16, V(32, y_, 481.0)), Part.makeCylinder(4.25, 4, V(32, y_, 494.0 + TB))), GC,
+    rt = rt.cut(Part.makeCylinder(2.75, 10, V(-32, y_, 490))); cut('Box_top_plate', Part.makeCylinder(2.75, 10, V(-32, y_, 488)))
+    add('Conduit_X_roof_tab_bolt_%d' % (1 if y_ < 390 else 2), fuse(Part.makeCylinder(2.5, 16, V(-32, y_, 481.0)), Part.makeCylinder(4.25, 4, V(-32, y_, 494.0 + TB))), GC,
         'M5x16 button head: roof adaptor tab through the box top plate and the L-plate flange into the nut under the flange (nut: electrical session)', '', '')
-add('Conduit_X_roof_tab', rt, GC, 'SPHC t3 bent: tab on the box top plate (2 x M5) carrying the X conduit adaptor PAQ-2929 along +x, hole D37.3', '', '')
-paq('Conduit_X_roof_connector', 'PA-29', (50, 390, ZT_), (1, 0, 0), '')
-# Y run top end (owner 2026-11-27: the column electrical box is one open L plate, no covers): bracket on the L plate front face (y 255,
-# below the X drive), shelf under the plate's lower edge holding the Y conduit end fitting at (-120, 330)
-yt = fuse(box(-160, -80, 255.0 - TB, 255.0, 236.0, 281.0), box(-160, -80, 255.0 - TB, 365.0, 236.0, 239.0))
-yt = yt.cut(Part.makeCylinder(paq_hole('PA-23'), 10, V(-120, 330, 230)))
-for x_ in (-140, -100): yt = yt.cut(Part.makeCylinder(2.75, 10, V(x_, 250, 265), V(0, 1, 0)))
-add('Conduit_Y_top_bracket', yt, GC, 'SPHC t3 bent: Y conduit top end, on the column box L-plate front face (2 x M5 + nut through the L plate, holes by the '
-    'electrical session at x -140 / -100, z 265), shelf z 236..239 under the plate edge, PAQ-2321 hole D28.6 at (-120, 330)', '', '')
-for k, x_ in enumerate((-140, -100), 1):
+add('Conduit_X_roof_tab', rt, GC, 'SPHC t3 bent: tab on the box top plate (2 x M5) carrying the X conduit adaptor PAQ-2929 pointing -x (loop folded left), hole D37.3', '', '')
+paq('Conduit_X_roof_connector', 'PA-29', (-50, 390, ZT_), (-1, 0, 0), '')
+# Y run fixed end: bracket on the column box L-plate front face (2 x M5 + nut, holes by the electrical session at x 265 / 295, z 265), shelf
+# z 233..236 under the plate edge back to y 460, adaptor hanging down at (280, 446); the conduit drops to the lower tray (bend R 55)
+yt = fuse(box(255, 305, 255.0 - TB, 255.0, 233.0, 281.0), box(255, 305, 255.0 - TB, 460.0, 233.0, 236.0))
+yt = yt.cut(Part.makeCylinder(paq_hole('PA-23'), 10, V(YX, 446.0, 228.0)))
+for x_ in (265, 295): yt = yt.cut(Part.makeCylinder(2.75, 10, V(x_, 250, 265), V(0, 1, 0)))
+add('Conduit_Y_top_bracket', yt, GC, 'SPHC t3 bent: Y conduit fixed end on the column box L-plate front face (2 x M5 + nut through the L plate, '
+    'holes x 265 / 295, z 265), shelf z 233..236 to y 460, PAQ-2321 hole D28.6 at (280, 446)', '', '')
+for k, x_ in enumerate((265, 295), 1):
     add('Conduit_Y_top_bracket_bolt_%d' % k, fuse(Part.makeCylinder(2.5, 16, V(x_, 247.0, 265), V(0, 1, 0)), Part.makeCylinder(4.25, 5, V(x_, 247.0, 265), V(0, 1, 0)),
         Part.makeCylinder(4.6, 4, V(x_, 259.0, 265), V(0, 1, 0))), GC, 'M5x16 SHCS + nut: Y conduit top bracket through the L plate', '', '')
-paq('Conduit_Y_top_fitting', 'PA-23', (-120, 330, 236.0), (0, 0, -1), '')
+paq('Conduit_Y_top_fitting', 'PA-23', (YX, 446.0, 233.0), (0, 0, -1), '')
 # feeder conduits (to the base cabinet), owner 2026-11-27: out of the box's LEFT side (was the rear) so they drop straight down outside the
 # left guard (one bend less, no pass through the rear guard). Entry plate hung outside the box top plate's left side flange (x -392.5),
 # web x -395.5..-392.5, y 290..447, flanges 20 outward; KSS adaptors pointing -x at z 270: power (y 330), control (y 410)
@@ -673,6 +773,12 @@ paq('Feeder_entry_fitting_1', 'PA-36', (FEX, 330, 270), (-1, 0, 0), '')
 paq('Feeder_entry_fitting_2', 'PA-17', (FEX, 410, 270), (-1, 0, 0), '')
 LOG.append('conduit hardware: Y bracket, head bracket, carriage bracket + clamp, X arm + clamp, roof tab + PAQ-2929, Y top bracket, feeder entry plate (KSS PAQ adaptors per catalog p.152)')
 
+# audit 2026-11-29: Y_block_ref_pin_1 / 4 sat opposite the block end caps (2.1 mm off the block): moved 20 toward the block centre
+for n_, y0_, y1_ in (('Y_block_ref_pin_1', -130.0, -110.0), ('Y_block_ref_pin_4', 130.0, 110.0)):
+    o_ = O(n_); s_ = o_.Shape.copy(); s_.translate(V(0, y1_ - y0_, 0)); o_.Shape = s_
+    d_ = O('Datum_base_plate'); d_.Shape = d_.Shape.fuse(cyl('z', 4, -8, 0, -207, y0_)).removeSplitter()
+    hole('Datum_base_plate', cyl('z', 4, -8, 0, -207, y1_))
+    spec(n_, 'reference dowel D8 in the datum plate, master-side Y blocks lean on it (on the steel body, y %+.0f)' % y1_)
 bad = [(l, round(r, 3)) for l, r in CHK if r < 0.98]
 LOG.append('HOLE_CHECK %d tools, not fully in material: %s' % (len(CHK), bad))
 doc.recompute()
