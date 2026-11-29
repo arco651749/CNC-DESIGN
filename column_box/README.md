@@ -97,3 +97,8 @@
 ## X 浪管滾動環改往左折（機構 session，2026-11-28）
 - 頂板接頭片鏡像到 x -50..-25，PAQ-2929 朝 -x；接頭片的 2 顆 M5 從 x 32 移到 **x -32**（y 375 / 405 不變），所以 L 水平板上的 2 個 Ø5.5 孔與下方 M5 螺帽（Nut_bracket_1/2）都鏡像到 **x -32**。
 - 線仍然從 (0, 390) Ø45 孔進箱。
+
+## FreeCAD 檔案
+- `column_box.FCStd`（FreeCAD 原生檔，約 3.5 MB，機台座標，含 L 板、DIN 軌、所有電料、線槽、吊鎖拉帽）與 `column_box.step`（27 MB，供其他 CAD 使用）。
+- 底座電箱與操作盒：`base_cabinet/base_cabinet.FCStd`、`base_cabinet/base_cabinet.step`（FCStd 內的「ref」開頭物件是現有框架參考件）。
+- 這些檔案在分支 `claude/sharp-mendel-3thfvq`；機構 session 的分支 `claude/exciting-fermat-76sspv` 沒有，要在機構的 FreeCAD 看到電料，需把這兩個檔案匯入（FreeCAD：檔案 → 匯入 STEP，或把 FCStd 內的物件複製過去）。

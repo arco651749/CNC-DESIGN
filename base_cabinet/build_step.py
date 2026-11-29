@@ -71,6 +71,7 @@ for a in frame_new:
         if OBJ[b][1].startswith('ref') and vol(a, b) > 1: bad.append('%s x %s: %.0f mm3' % (a, b, vol(a, b)))
 txt = ['base cabinet: %d objects, plate height used %d / %d' % (len(names), hh, L.PLATE_H), 'interferences: %d' % len(bad)] + bad
 open(os.path.join(HERE, 'step_check.txt'), 'w').write('\n'.join(txt) + '\n'); print('\n'.join(txt))
+doc.saveAs(os.path.join(HERE, 'base_cabinet.FCStd'))
 Import.export([o for o, g in OBJ.values() if not g.startswith('ref')], os.path.join(HERE, 'base_cabinet.step'))
 M = []
 for n, (o, g) in OBJ.items():

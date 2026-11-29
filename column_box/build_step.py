@@ -100,6 +100,7 @@ for i, a in enumerate(partn):
         if v > 1: bad.append('%s x %s: %.0f mm3' % (a, c, v))
 txt = ['enclosure + parts: %d objects' % len(names), 'interferences: %d' % len(bad)] + bad
 open(os.path.join(HERE, 'step_check.txt'), 'w').write('\n'.join(txt) + '\n'); print('\n'.join(txt))
+doc.saveAs(os.path.join(HERE, 'column_box.FCStd'))
 Import.export([o for o, g in OBJ.values()], os.path.join(HERE, 'column_box.step'))
 # mesh for the preview
 M = []
