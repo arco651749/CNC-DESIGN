@@ -377,6 +377,10 @@ add('Mirror_cover', cv, gl, 'prism cover (SUS t2, bent: lid + skirts on both X s
     'chips off the coated hypotenuse (top and +X); slides 30 toward +Y, clear of the light path, only during tool setting', 'y', 'camera')
 cq = Part.read(os.path.join(ROOT, 'vendor', 'smc', 'CDQ2B12-30DZ', 'CDQ2B12-30DZ.stp'))   # axis z, body z -29..29, rod end +z, ports on +x
 cq.rotate(V(0, 0, 0), V(0, 0, 1), 180); cq.rotate(V(0, 0, 0), V(1, 0, 0), -90)          # -> rod toward +Y, ports on the -X face
+cut('Mirror_cover', cyl('y', 1.7, MY - 17, MY - 11, XC, ZCY))   # D3.4 in the side arm for the rod screw (audit 2026-11-29: was missing)
+add('Mirror_cover_rod_screw', fuse(cyl('y', 1.5, MY - 22, MY - 12, XC, ZCY), cyl('y', 2.75, MY - 12, MY - 10, XC, ZCY)), gl,
+    'M3x10 low-head (DIN 7984) through the cover side arm into the CDQ2B12 rod end (M3 internal thread depth 6, 6 engaged), thread locker',
+    'y', 'fasten')
 cq.translate(V(XC, MY - 48.5, ZCY))
 add('Mirror_cover_actuator', cq, gl,
     'SMC CDQ2B12-30DZ compact cylinder bore 12 stroke 30 with magnet, vendor STEP (catalog p.787: square 25, body 58 = B 28 + stroke, rod D6 '
@@ -711,13 +715,20 @@ jb = jb.cut(Part.makeCylinder(12.5, 10, V(JG[0] - 5, JG[1], JG[2]), V(1, 0, 0)))
 add('X_branch_box', jb, GC, 'SPHC t1.6 U-bent branch box 58 x 86 x 66, R3 edges, RAL 7016, welded to the carrier fin: PAQ-2929 in the rear wall '
     '(conduit from the roof loop), PAQ-2321 in the floor at (110, 40) (Z run, PA-23), M25 gland in the left wall (Z motor cables), blank front', 'x', '')
 add('X_branch_box_lid', box(84.0, 142.0, 14.0, 100.0, 778.0, 779.6), GC, 'SPHC t1.6 lid of the branch box, 4 x M4 stainless button head', 'x', '')
-def ring_clamp(label, c, d, foot, r=17.25):                    # conduit clamp (KSS fixing base placeholder) + foot block to the carrier
+def ring_clamp(label, c, d, rib, flange, screws, r=17.25):     # conduit clamp (KSS fixing base placeholder): ring + rib + flange on the web
     c = V(*c); d = V(*d)
-    sh = Part.makeCylinder(r + 4.0, 14, c - d * 7, d).cut(Part.makeCylinder(r + 0.5, 14, c - d * 7, d)).fuse(box(*foot))
-    add(label, sh.removeSplitter(), GC, 'conduit clamp for PA-%d (KSS fixing base / 浪管固定座), RAL 7016 - size to confirm from the KSS catalog'
-        % (29 if r > 15 else 17), 'x' if r > 15 else 'y', '')
-ring_clamp('Conduit_X_moving_clamp', (34.0, 230.0, ZT_), (1, 0, 0), (27.0, 41.0, 250.0, 262.0, ZT_ - 10, ZT_ + 10))
-ring_clamp('Conduit_X_riser_clamp', (XCR, 230.0, 635.0), (0, 0, 1), (100.0, 120.0, 250.0, 262.0, 628.0, 642.0))
+    sh = Part.makeCylinder(r + 4.0, 14, c - d * 7, d).cut(Part.makeCylinder(r + 0.5, 14, c - d * 7, d)).fuse(box(*rib)).fuse(box(*flange))
+    for x_, z_ in screws: sh = sh.cut(Part.makeCylinder(2.75, 10, V(x_, 255.0, z_), V(0, 1, 0)))
+    add(label, sh.removeSplitter(), GC, 'conduit clamp for PA-29 (KSS fixing base / 浪管固定座), RAL 7016, 2 x M5 through the carrier web with '
+        'nuts behind - size to confirm from the KSS catalog', 'x', '')
+    for k, (x_, z_) in enumerate(screws, 1):                   # M5x16 SHCS: head on the flange front (y 254..259), nut behind the web (y 265..269)
+        add('%s_bolt_%d' % (label, k), fuse(Part.makeCylinder(2.5, 16, V(x_, 254.5, z_), V(0, 1, 0)), Part.makeCylinder(4.25, 5, V(x_, 254.0, z_), V(0, 1, 0)),
+            Part.makeCylinder(4.6, 4, V(x_, 265.0, z_), V(0, 1, 0))), GC, 'M5x16 SHCS + nut: conduit clamp to the carrier web', 'x', 'fasten')
+        cut('Conduit_X_carrier', Part.makeCylinder(2.75, 10, V(x_, 258.0, z_), V(0, 1, 0)))
+ring_clamp('Conduit_X_moving_clamp', (34.0, 230.0, ZT_), (1, 0, 0), (27.0, 41.0, 250.0, 259.0, ZT_ - 8, ZT_ + 8),
+           (24.0, 44.0, 259.0, 262.0, ZT_ - 22, ZT_ + 32), [(34.0, ZT_ + 26.0), (34.0, ZT_ - 16.0)])
+ring_clamp('Conduit_X_riser_clamp', (XCR, 230.0, 635.0), (0, 0, 1), (100.0, 120.0, 250.0, 259.0, 628.0, 642.0),
+           (100.0, 120.0, 259.0, 262.0, 598.0, 672.0), [(XCR, 605.0), (XCR, 665.0)])
 paq('Conduit_X_box_fitting', 'PA-29', (XCR, 100.0, ZTOP), (0, 1, 0), 'x')
 paq('Conduit_ZB_top_fitting', 'PA-23', (XCR, 40, 712.0), (0, 0, -1), 'x')
 add('X_branch_box_gland', fuse(Part.makeCylinder(12.5, 9, V(JG[0] + 7, JG[1], JG[2]), V(-1, 0, 0)), Part.makeCylinder(16.0, 10, V(JG[0], JG[1], JG[2]), V(-1, 0, 0)),
@@ -762,6 +773,12 @@ paq('Feeder_entry_fitting_1', 'PA-36', (FEX, 330, 270), (-1, 0, 0), '')
 paq('Feeder_entry_fitting_2', 'PA-17', (FEX, 410, 270), (-1, 0, 0), '')
 LOG.append('conduit hardware: Y bracket, head bracket, carriage bracket + clamp, X arm + clamp, roof tab + PAQ-2929, Y top bracket, feeder entry plate (KSS PAQ adaptors per catalog p.152)')
 
+# audit 2026-11-29: Y_block_ref_pin_1 / 4 sat opposite the block end caps (2.1 mm off the block): moved 20 toward the block centre
+for n_, y0_, y1_ in (('Y_block_ref_pin_1', -130.0, -110.0), ('Y_block_ref_pin_4', 130.0, 110.0)):
+    o_ = O(n_); s_ = o_.Shape.copy(); s_.translate(V(0, y1_ - y0_, 0)); o_.Shape = s_
+    d_ = O('Datum_base_plate'); d_.Shape = d_.Shape.fuse(cyl('z', 4, -8, 0, -207, y0_)).removeSplitter()
+    hole('Datum_base_plate', cyl('z', 4, -8, 0, -207, y1_))
+    spec(n_, 'reference dowel D8 in the datum plate, master-side Y blocks lean on it (on the steel body, y %+.0f)' % y1_)
 bad = [(l, round(r, 3)) for l, r in CHK if r < 0.98]
 LOG.append('HOLE_CHECK %d tools, not fully in material: %s' % (len(CHK), bad))
 doc.recompute()

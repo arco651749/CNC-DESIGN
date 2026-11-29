@@ -105,7 +105,7 @@ for n, s in sorted(FA.items()):
     if len([m for m in touch if m in BO]) < 2: lone.append('%-30s touches %s' % (n, ', '.join(touch) or 'nothing'))
 report += ['', 'FASTENERS RUNNING INTO SOLID MATERIAL (missing / undersized hole): %d' % len(into)] + ['  ' + x for x in into]
 report += ['', 'FASTENERS CLAMPING FEWER THAN TWO PARTS (floating, or the mating hole / part missing): %d' % len(lone)] + ['  ' + x for x in lone]
-pins = {n: j for n, j in joins.items() if re.search(r'(pin|dowel)', n, re.I)}
+pins = {n: j for n, j in joins.items() if re.search(r'(_pin(_|$)|dowel|_stud)', n, re.I)}
 report += ['', 'LOCATING PINS AND WHAT THEY LOCATE: %d' % len(pins)] + ['  %-24s %s' % (n, ' / '.join(m for m in j if m in BO)) for n, j in sorted(pins.items())]
 pairs = collections.Counter()
 for n, j in joins.items():

@@ -1,4 +1,4 @@
-v14 = v12 + wider X (+65) + L-shaped tool-head module.  new parts: 148
+v14 = v12 + wider X (+65) + L-shaped tool-head module.  new parts: 153
 stretch Datum_base_plate   at x+-250: x -360.0..360.0 -> -392.5..392.5
 stretch X_base_plate       at x+-255: x -360.0..360.0 -> -392.5..392.5
 stretch X_rail_1           at x+-255: x -270.0..270.0 -> -302.5..302.5
@@ -17,7 +17,7 @@ shrink X_carriage_plate   band +-56..76: x -120.0..120.0 -> -100.0..100.0
 Z axis narrowed: rails x 50.0..70.0, slide x -90.0..90.0, Z plate x -100.0..100.0, module plate x -88.0..88.0
 box top plate: z 491.0..494.0, 8 column bolts, 20 hang screws, X gland (0, 390)
 conduit hardware: Y bracket, head bracket, carriage bracket + clamp, X arm + clamp, roof tab + PAQ-2929, Y top bracket, feeder entry plate (KSS PAQ adaptors per catalog p.152)
-HOLE_CHECK 62 tools, not fully in material: []
+HOLE_CHECK 64 tools, not fully in material: []
 
 Datum_base_plate           -  x[ -392.5,  392.5] y[ -145.0,  182.0] z[  -20.0,    0.0]  OK
 X_base_plate               -  x[ -392.5,  392.5] y[  162.0,  182.0] z[  230.0,  490.0]  OK
@@ -60,6 +60,7 @@ Mirror_bracket             y  x[ -233.5, -115.0] y[  144.5,  246.0] z[  106.0,  
 Mirror_bracket_bolt_1      y  x[ -135.0, -125.0] y[  207.0,  217.0] z[   96.0,  118.0]  OK
 Mirror_bracket_bolt_2      y  x[ -135.0, -125.0] y[  179.0,  189.0] z[   96.0,  118.0]  OK
 Mirror_cover               y  x[ -221.0, -181.0] y[  212.0,  240.0] z[  118.0,  134.5]  OK
+Mirror_cover_rod_screw     y  x[ -219.8, -214.2] y[  206.0,  218.0] z[  119.8,  125.2]  OK
 Mirror_cover_actuator      y  x[ -229.5, -204.5] y[  150.5,  212.0] z[  110.0,  135.0]  OK
 Mirror_cover_cyl_bolt_1    y  x[ -227.5, -222.0] y[  145.0,  208.0] z[  127.5,  133.0]  OK
 Mirror_cover_cyl_bolt_2    y  x[ -212.0, -206.5] y[  145.0,  208.0] z[  112.0,  117.5]  OK
@@ -156,8 +157,12 @@ Conduit_X_carrier_bolt_3   x  x[   67.8,   76.2] y[  127.0,  142.0] z[  635.8,  
 Conduit_X_carrier_bolt_4   x  x[  101.8,  110.2] y[  127.0,  142.0] z[  635.8,  644.2]  OK
 X_branch_box               x  x[   84.0,  142.0] y[   14.0,  100.0] z[  712.0,  778.0]  OK
 X_branch_box_lid           x  x[   84.0,  142.0] y[   14.0,  100.0] z[  778.0,  779.6]  OK
-Conduit_X_moving_clamp     x  x[   27.0,   41.0] y[  208.8,  262.0] z[  500.8,  543.2]  OK
-Conduit_X_riser_clamp      x  x[   88.8,  131.2] y[  208.8,  262.0] z[  628.0,  642.0]  OK
+Conduit_X_moving_clamp     x  x[   24.0,   44.0] y[  208.8,  262.0] z[  500.0,  554.0]  OK
+Conduit_X_moving_clamp_bolt_1 x  x[   29.4,   38.6] y[  254.0,  270.5] z[  543.4,  552.6]  OK
+Conduit_X_moving_clamp_bolt_2 x  x[   29.4,   38.6] y[  254.0,  270.5] z[  501.4,  510.6]  OK
+Conduit_X_riser_clamp      x  x[   88.8,  131.2] y[  208.8,  262.0] z[  598.0,  672.0]  OK
+Conduit_X_riser_clamp_bolt_1 x  x[  105.4,  114.6] y[  254.0,  270.5] z[  600.4,  609.6]  OK
+Conduit_X_riser_clamp_bolt_2 x  x[  105.4,  114.6] y[  254.0,  270.5] z[  660.4,  669.6]  OK
 Conduit_X_box_fitting      x  x[   86.5,  133.5] y[   91.0,  144.4] z[  720.0,  767.0]  OK
 Conduit_ZB_top_fitting     x  x[   90.8,  129.2] y[   20.9,   59.1] z[  678.0,  721.0]  OK
 X_branch_box_gland         x  x[   68.0,   91.0] y[   54.0,   86.0] z[  732.0,  764.0]  OK
