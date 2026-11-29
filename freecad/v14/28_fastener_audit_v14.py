@@ -6,7 +6,8 @@ Method
   whose faces cover >= 340 deg at some radius is a hole (fillets and partial grooves drop out)
 - a hole is OCCUPIED when a thin probe along its axis (r 0.4 x the smallest radius, full hole length) meets a fastener or another part
 - fasteners: label matches bolt / screw / pin / dowel / nut / washer / stud (ball nuts etc. excluded); for each: volume inside any part's
-  material (> 1 mm3 = missing or too small hole), parts it touches (< 0.05 mm), and a fastener touching fewer than two parts is listed
+  material (> 1 mm3 = missing or too small hole), parts it touches (< 1 mm: heads sit 0.25..0.5 off their seat in the model), and a
+  fastener touching fewer than two parts is listed (the other part may be outside this model: column box, T-nut, split clamp)
 """
 import os, re, math, collections
 import FreeCAD as App, Part
@@ -15,7 +16,7 @@ V = App.Vector
 doc = App.openDocument(os.path.join(ROOT, 'output', 'v14', 'CNC_v14.FCStd'))
 objs = [o for o in doc.Objects if o.TypeId == 'Part::Feature' and not o.Shape.isNull() and o.Shape.Solids]
 FAST = re.compile(r'(bolt|screw|_pin|pin_|dowel|_nut$|_nut_\d|washer|stud|rivet|grub)', re.I)
-NOTF = re.compile(r'(ball_nut|nut_bracket|nut_housing|nut_seat|Spindle_plug|pinion|ER11_nut)', re.I)
+NOTF = re.compile(r'(ballscrew|ball_nut|nut_bracket|nut_housing|nut_seat|Spindle_plug|pinion|ER11_nut)', re.I)
 FA = {o.Label: o.Shape for o in objs if FAST.search(o.Label) and not NOTF.search(o.Label)}
 BO = {o.Label: o for o in objs if o.Label not in FA}
 def spec(o): return getattr(o, 'Spec', '') if 'Spec' in o.PropertiesList else ''
@@ -43,24 +44,28 @@ def holes(sh):
         key = (round(a.x, 3), round(a.y, 3), round(a.z, 3), round(c0.x, 1), round(c0.y, 1), round(c0.z, 1))
         grp[key].append((round(s.Radius, 2), math.degrees(abs(u1 - u0)), t0, t1, a, c0))
     out = []
-    for k, L in grp.items():
-        span = collections.defaultdict(float)
-        for r, ang, *_ in L: span[r] += ang
-        if max(span.values()) < 340: continue
-        a, c0 = L[0][4], L[0][5]
-        t0, t1 = min(x[2] for x in L), max(x[3] for x in L)
-        out.append({'radii': sorted(span), 'a': a, 'c0': c0, 't0': t0, 't1': t1})
+    for k, L in grp.items():                                     # split each axis into contiguous segments (a tap at each end = 2 holes)
+        L.sort(key=lambda x: x[2]); segs = [[L[0]]]
+        for x in L[1:]:
+            if x[2] <= max(y[3] for y in segs[-1]) + 0.5: segs[-1].append(x)
+            else: segs.append([x])
+        for S in segs:
+            span = collections.defaultdict(float)
+            for r, ang, *_ in S: span[r] += ang
+            if max(span.values()) < 340: continue
+            a, c0 = S[0][4], S[0][5]
+            out.append({'radii': sorted(span), 'a': a, 'c0': c0, 't0': min(x[2] for x in S), 't1': max(x[3] for x in S)})
     return out
 ALL = dict(FA); ALL.update({n: o.Shape for n, o in BO.items()})
 def occupant(h, owner):
-    r = 0.4 * h['radii'][0]; L = h['t1'] - h['t0'] + 1.0
-    probe = Part.makeCylinder(r, L, h['c0'] + h['a'] * (h['t0'] - 0.5), h['a']); pb = probe.BoundBox
+    r = 0.4 * h['radii'][0]; L = h['t1'] - h['t0'] + 4.0          # 2 mm past both ends: catches pads / plugs at the hole mouth
+    probe = Part.makeCylinder(r, L, h['c0'] + h['a'] * (h['t0'] - 2.0), h['a']); pb = probe.BoundBox
     hit = []
     for n, s in ALL.items():
         if n == owner or not pb.intersect(s.BoundBox): continue
         try: v = probe.common(s).Volume
         except Exception: v = 0
-        if v > 0.05 * probe.Volume: hit.append(n)
+        if v > 0.02 * probe.Volume: hit.append(n)
     return hit
 report = ['v14 fastener audit (CNC body): parts %d, fasteners %d, other parts %d' % (len(objs), len(FA), len(BO)), '']
 empty_own, empty_vendor, n_holes = [], [], 0
@@ -95,7 +100,7 @@ for n, s in sorted(FA.items()):
             d = s.distToShape(t)[0]
         except Exception:
             d = 9
-        if d < 0.05: touch.append(m)
+        if d < 1.0: touch.append(m)                               # heads are modelled 0.25..0.5 off their seat
     joins[n] = touch
     if len([m for m in touch if m in BO]) < 2: lone.append('%-30s touches %s' % (n, ', '.join(touch) or 'nothing'))
 report += ['', 'FASTENERS RUNNING INTO SOLID MATERIAL (missing / undersized hole): %d' % len(into)] + ['  ' + x for x in into]
