@@ -1,4 +1,4 @@
-v14 assembly: parts {'Frame': 295, 'Table_Y': 71, 'Carriage_X': 114, 'Head_Z': 115}, joints ['Y 工作台', 'X 滑座', 'Z 工具頭']
+v14 assembly: parts {'Frame': 295, 'Table_Y': 72, 'Carriage_X': 118, 'Head_Z': 115}, joints ['Y 工作台', 'X 滑座', 'Z 工具頭']
 simulation rc 0, frames 482
 frame  40  table y   149.8  carriage x   155.6  head x   155.6 z   44.6   (formula Y   150.0 X   158.0 Z   43.3)
 frame  80  table y   -42.1  carriage x   160.4  head x   160.4 z  -41.9   (formula Y   -50.0 X   158.0 Z  -43.3)
