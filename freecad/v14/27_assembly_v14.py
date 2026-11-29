@@ -39,6 +39,25 @@ for o in src.Objects:
     PARTS[k].addObject(f); n_[k] += 1
     f.ViewObject.ShapeColor = colour(o.Label, k)
     if o.Label.startswith(('Box_top', 'Guard_')): f.ViewObject.Transparency = 60
+# electrics (owner 2026-11-29: the electrical boxes must be visible in the machine file): the electrical session's column box and base
+# cabinet STEP (machine coordinates; copied locally from its branch claude/sharp-mendel-3thfvq) go into the fixed Frame as group 'Electrics'
+import Import
+EL = doc.addObject('App::DocumentObjectGroup', 'Electrics'); EL.Label = 'Electrics (electrical session)'; PARTS[''].addObject(EL)
+MECH = {o.Label for o in src.Objects}
+n_el = 0
+for stp in ('column_box/column_box.step', 'base_cabinet/base_cabinet.step'):
+    fp = os.path.join(ROOT, stp)
+    if not os.path.exists(fp): continue
+    tmp = App.newDocument('el_tmp'); Import.insert(fp, tmp.Name)
+    for o in tmp.Objects:
+        if not hasattr(o, 'Shape') or o.Shape.isNull() or not o.Shape.Solids or o.Label in MECH: continue   # skip its reference copies of our parts
+        if o.TypeId not in ('Part::Feature', 'Part::FeaturePython'): continue
+        f = doc.addObject('Part::Feature', 'EL_' + re.sub(r'\W', '_', o.Label)); f.Label = o.Label; f.Shape = o.Shape.copy()
+        EL.addObject(f); n_el += 1
+        try: f.ViewObject.ShapeColor = o.ViewObject.ShapeColor
+        except Exception: f.ViewObject.ShapeColor = (0.83, 0.85, 0.80)
+        if re.match(r'^(Box_|Cabinet_box|Upright|Bracket|L_plate)', o.Label): f.ViewObject.Transparency = 55
+    App.closeDocument(tmp.Name)
 # datum cubes: one per part at the same place, so every slider joint starts at offset 0 (home); the joint axis is the face normal
 D = V(0, 0, -400)                                              # under the machine, out of the way
 DAT = {}
@@ -76,7 +95,7 @@ for k, f in (('y', '-50 + 200*sin(2*pi*time/8)'), ('x', '182.5*sin(2*pi*time/12)
 doc.recompute()
 out = os.path.join(ROOT, 'output', 'v14', 'CNC_v14_assembly.FCStd')
 doc.saveAs(out)
-log = ['v14 assembly: parts %s, joints %s' % ({GROUPS[k]: v for k, v in n_.items()}, [j.Label for j in JOINTS.values()])]
+log = ['v14 assembly: parts %s, electrics %d, joints %s' % ({GROUPS[k]: v for k, v in n_.items()}, n_el, [j.Label for j in JOINTS.values()])]
 try:                                                           # self-check: play the simulation and read where the parts went
     rc = asm.generateSimulation(sim); nf = asm.numberOfFrames(); log.append('simulation rc %s, frames %d' % (rc, nf))
     import math
