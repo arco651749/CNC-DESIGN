@@ -70,6 +70,7 @@ def tube(q, D):
     pts = [V(*q[0])]
     for p in q[1:]:
         if (V(*p) - pts[-1]).Length > 0.5: pts.append(V(*p))
+    pts = thin(pts)
     try:
         rings = []
         for i, p in enumerate(pts):
@@ -80,6 +81,23 @@ def tube(q, D):
     except Exception:
         pass
     return Part.makeCompound([Part.makeCylinder(D / 2, (b - a).Length, a, b - a) for a, b in zip(pts[:-1], pts[1:])])
+
+
+def _key(A, B):
+    return tuple(round(v, 2) for v in (A.x, A.y, A.z, B.x, B.y, B.z))
+
+
+def thin(pts, ang=4.0):
+    """drop centre-line points on straight runs: keep a point only where the direction has turned by more than ang degrees since the
+    last kept segment (bends keep their points, a straight leg keeps its two ends); about halves the rings and so the rebuild time"""
+    if len(pts) < 3: return pts
+    out = [pts[0]]; lim = math.cos(math.radians(ang))
+    for i in range(1, len(pts) - 1):
+        a = pts[i] - out[-1]; b = pts[i + 1] - pts[i]
+        if a.Length < 1e-9 or b.Length < 1e-9: continue
+        if a.dot(b) / (a.Length * b.Length) < lim: out.append(pts[i])
+    out.append(pts[-1])
+    return out
 
 
 # ---------------- the live object
@@ -105,16 +123,21 @@ class Conduit:
         self._props(obj)
         _register(obj)
 
-    def execute(self, obj):
+    def ends(self, obj):
+        """current end points: part placement * home point (start without a part = fixed)"""
         def end(part, p):
             return part.Placement.multVec(p) if part else V(p)
-        A, B = end(obj.StartPart, obj.StartPoint), end(obj.EndPart, obj.EndPoint)
+        return end(obj.StartPart, obj.StartPoint), end(obj.EndPart, obj.EndPoint)
+
+    def execute(self, obj):
+        A, B = self.ends(obj)
         g = json.loads(obj.Params or '{}')
         if obj.Kind == 'roll_y': q = roll_y(A, B, g)
         elif obj.Kind == 'roll': q = roll(A, B, g)
         else: q = hang(A, B, obj.ConduitLength.Value)
         obj.Shape = tube(q, obj.Diameter.Value)
         obj.Placement = App.Placement()   # the shape is in machine coordinates
+        self._last = _key(A, B)
 
     def dumps(self): return None
     def loads(self, state): return None
@@ -183,6 +206,9 @@ class _Observer:
         self._pending.discard((d, n))
         try:
             c = App.getDocument(d).getObject(n)
-            if c is not None: c.Proxy.execute(c); c.purgeTouched()
+            if c is None: return
+            # the solver rewrites every part's Placement on each drag step: rebuild only when this conduit's ends really moved
+            if _key(*c.Proxy.ends(c)) == getattr(c.Proxy, '_last', None): return
+            c.Proxy.execute(c); c.purgeTouched()
         except Exception as e:
             App.Console.PrintWarning('CNCConduit: %s not rebuilt: %s\n' % (n, e))
