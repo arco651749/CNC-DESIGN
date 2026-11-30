@@ -71,6 +71,10 @@ G. 2D drawings (owner)
 - Motion simulation in two stages (owner 2026-11-28):
   - **Design stage: FreeCAD.** `freecad/v14/27_assembly_v14.py` builds `output/v14/CNC_v14_assembly.FCStd` from the v14 model. It is a FreeCAD Assembly with slider joints Y / X / Z, travel limits and a Simulation. The owner and we both review motion and interference on this file.
   - Rebuild it after every model change. Run it with the GUI on a virtual display: `CNC_ROOT=$PWD xvfb-run -a /opt/freecad/bin/freecad freecad/v14/27_assembly_v14.py`. Without the GUI the Simulation objects do not load.
+  - Live conduits (owner 2026-11-30): 27 adds the moving conduits (Y / X / Z runs) as FeaturePython objects from `freecad/mod/CNCConduit/cnc_conduit.py`
+    that rebuild from the part placements, so they follow when the axes are dragged or the Simulation plays (anchors read from 22). FreeCAD needs the
+    module in its user Mod folder once (Windows: junction `%APPDATA%\FreeCAD\v1-1\Mod\CNCConduit` -> the repo folder); without it the conduits keep their saved shape.
+    In the GUI the assembly must be activated (Tasks panel "Activate Assembly", or right-click CNC_v14) before parts can be dragged.
   - **Application stage (LLM): MuJoCo**, converted from the same model, via the AI sandbox below.
 - AI sandbox (MuJoCo, owner 2026-11-27): `freecad/v14/26_export_mujoco_v14.py` -> `sandbox/build_mjcf.py` -> `output/v14/mujoco/cnc_v14.xml`;
   API `sandbox/cnc_sandbox.py`, demo `sandbox/demo_plan.py`, notes `sandbox/README.md`. For an AI to plan measuring moves (camera, probe)

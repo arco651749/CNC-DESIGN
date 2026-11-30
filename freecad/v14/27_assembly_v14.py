@@ -85,6 +85,28 @@ for k, parent in (('y', ''), ('x', ''), ('z', 'x')):
     j.Label = {'y': 'Y 工作台', 'x': 'X 滑座', 'z': 'Z 工具頭'}[k]
     JOINTS[k] = j
 doc.recompute(); asm.solve()
+# conduits (owner 2026-11-30): the moving runs as live objects (freecad/mod/CNCConduit, installed in FreeCAD's user Mod folder) that
+# rebuild from the current placements of the parts holding their ends; the rigid runs as plain solids in their part. The anchors and
+# rule parameters are read from 22_conduit_v14.py (its constants block up to 'def off', and YROLL), so 22 stays the single definition.
+import sys
+sys.path.insert(0, os.path.join(ROOT, 'freecad', 'mod', 'CNCConduit'))
+import cnc_conduit
+src22 = open(os.path.join(ROOT, 'freecad', 'v14', '22_conduit_v14.py'), encoding='utf-8').read()
+C22 = {}
+exec(src22[:src22.index('\ndef off(')], C22)
+exec(re.search(r'^YROLL = .*$', src22, re.M).group(0), C22)
+FR = {'s': None, 'y': PARTS['y'], 'x': PARTS['x'], 'z': PARTS['z']}
+CG = doc.addObject('App::DocumentObjectGroup', 'Conduits_live'); CG.Label = 'Conduits (live, follow Y / X / Z)'
+n_cd = 0
+for name, (info, D, L, (f0, a0, _), (f1, a1, _), _r) in C22['CONDUITS'].items():
+    if name == 'Conduit_Y': kind, prm = 'roll_y', C22['YROLL']
+    elif name in C22['ROLL']: kind, prm = 'roll', C22['ROLL'][name]
+    else: kind, prm = 'hang', {}
+    cnc_conduit.make(doc, name, kind, FR[f0], a0, FR[f1], a1, D, L or 0.0, prm, info, CG); n_cd += 1
+for name, (fr, D, pp) in C22['STATIC_RUNS'].items():
+    f = doc.addObject('Part::Feature', name); f.Label = name; f.Shape = cnc_conduit.tube(pp, D)
+    PARTS[fr if fr in PARTS else ''].addObject(f); f.ViewObject.ShapeColor = (0.22, 0.24, 0.27); n_cd += 1
+doc.recompute()
 # simulation: Y, X and Z through their full travel (sine, periods 8 / 12 / 6 s, all start at home)
 sg = UtilsAssembly.getSimulationGroup(asm)
 sim = sg.newObject('App::FeaturePython', 'Simulation'); CS.Simulation(sim); CS.ViewProviderSimulation(sim.ViewObject)
@@ -95,7 +117,7 @@ for k, f in (('y', '-50 + 200*sin(2*pi*time/8)'), ('x', '182.5*sin(2*pi*time/12)
 doc.recompute()
 out = os.path.join(ROOT, 'output', 'v14', 'CNC_v14_assembly.FCStd')
 doc.saveAs(out)
-log = ['v14 assembly: parts %s, electrics %d, joints %s' % ({GROUPS[k]: v for k, v in n_.items()}, n_el, [j.Label for j in JOINTS.values()])]
+log = ['v14 assembly: parts %s, electrics %d, conduits %d, joints %s' % ({GROUPS[k]: v for k, v in n_.items()}, n_el, n_cd, [j.Label for j in JOINTS.values()])]
 try:                                                           # self-check: play the simulation and read where the parts went
     rc = asm.generateSimulation(sim); nf = asm.numberOfFrames(); log.append('simulation rc %s, frames %d' % (rc, nf))
     import math
@@ -104,7 +126,16 @@ try:                                                           # self-check: pla
         log.append('frame %3d  table y %7.1f  carriage x %7.1f  head x %7.1f z %6.1f   (formula Y %7.1f X %7.1f Z %6.1f)' % (
             i, PARTS['y'].Placement.Base.y, PARTS['x'].Placement.Base.x, PARTS['z'].Placement.Base.x, PARTS['z'].Placement.Base.z,
             -50 + 200 * math.sin(2 * math.pi * t / 8), 182.5 * math.sin(2 * math.pi * t / 12), 50 * math.sin(2 * math.pi * t / 6)))
+        for c in CG.Group:                                     # live conduits follow (rebuilt here directly: GUI timers do not run inside the script)
+            c.Proxy.execute(c); bb = c.Shape.BoundBox
+            log.append('           %-10s bbox x %6.0f..%6.0f  y %6.0f..%6.0f  z %6.0f..%6.0f' % (c.Name, bb.XMin, bb.XMax, bb.YMin, bb.YMax, bb.ZMin, bb.ZMax))
 except Exception as e:
     log.append('simulation not generated here: %s' % e)
+# back to home before the file is left behind (closing the GUI saved the last simulation frame: the owner opened the file at Y -197 / X 182)
+for p in PARTS.values(): p.Placement = App.Placement()
+for c in CG.Group: c.Proxy.execute(c)
+doc.recompute(); doc.save()
+log.append('saved at home: table y %.1f, carriage x %.1f, head z %.1f' % (PARTS['y'].Placement.Base.y, PARTS['x'].Placement.Base.x, PARTS['z'].Placement.Base.z))
 open(os.path.join(ROOT, 'output', 'v14', 'logs', 'v14_assembly.txt'), 'w', encoding='utf-8').write('\n'.join(log) + '\n')
-Gui.getMainWindow().close()
+for n in list(App.listDocuments()): App.closeDocument(n)   # already saved: close without the "save changes?" dialog, which kept the
+Gui.getMainWindow().close()                                  # GUI open on Windows and, answered "Save", stored the last simulation frame
