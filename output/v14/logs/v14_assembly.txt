@@ -15,7 +15,7 @@ frame 120  table y  -249.8  carriage x     4.8  head x     4.8 z   -2.6   (formu
 frame 200  table y   149.8  carriage x  -160.4  head x  -160.4 z  -41.9   (formula Y   150.0 X  -158.0 Z  -43.3)
            Conduit_Y  bbox x    266..   294  y     43..   460  z      3..   199
            Conduit_ZB bbox x    -65..   -36  y    -94..    54  z    258..   678
-           Conduit_XA bbox x   -372..   -92  y    213..   407  z    505..   539
+           Conduit_XA bbox x   -372..   -94  y    213..   407  z    505..   539
 frame 300  table y  -196.9  carriage x   182.4  head x   182.4 z    2.6   (formula Y  -191.4 X   182.5 Z    0.0)
            Conduit_Y  bbox x    266..   294  y   -130..   460  z      3..   199
            Conduit_ZB bbox x    278..   307  y    -94..    54  z    280..   678

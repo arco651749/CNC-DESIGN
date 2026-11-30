@@ -63,15 +63,23 @@ def hang(A, B, L):
 
 
 def tube(q, D):
-    """display shape: cylinders along the centre line with a sphere at every joint, kept as a compound (no boolean fuse), so a rebuild
-    takes milliseconds while dragging. A swept circle fails on these centre lines (OCC MakePipeShell) and fusing takes ~1 s per run.
-    Display only: 22_conduit_v14.py builds its own fused solid for the collision checks."""
+    """display solid: a circle at every centre-line point (normal = local direction), joined by a ruled loft into one closed tube.
+    ~0.03 s to build and ~15 000 triangles per run (owner 2026-11-30: dragging lagged with the former cylinders + spheres compound,
+    ~500 000 triangles and ~0.6 s of FreeCAD meshing per run). A swept circle (MakePipeShell) and Part.makeTube fail or give a wrong
+    shape on these centre lines. Display only: 22_conduit_v14.py builds its own solid for the collision checks."""
     pts = [V(*q[0])]
     for p in q[1:]:
         if (V(*p) - pts[-1]).Length > 0.5: pts.append(V(*p))
-    parts = [Part.makeCylinder(D / 2, (b - a).Length, a, b - a) for a, b in zip(pts[:-1], pts[1:])]
-    parts += [Part.makeSphere(D / 2, p) for p in pts[1:-1]]
-    return Part.makeCompound(parts)
+    try:
+        rings = []
+        for i, p in enumerate(pts):
+            d = pts[min(i + 1, len(pts) - 1)] - pts[max(i - 1, 0)]; d.normalize()
+            rings.append(Part.Wire(Part.makeCircle(D / 2, p, d)))
+        sh = Part.makeLoft(rings, True, True)
+        if sh.isValid(): return sh
+    except Exception:
+        pass
+    return Part.makeCompound([Part.makeCylinder(D / 2, (b - a).Length, a, b - a) for a, b in zip(pts[:-1], pts[1:])])
 
 
 # ---------------- the live object
